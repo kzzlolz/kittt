@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="@kzzlolz">
 <meta property="og:description" content="Just your catgirl living her life ><">
-<meta property="og:image" content="https://kzzlolz.github.io/kittt/a63251e802ac0ddb324eff8318e16559.jpg">
+<meta property="og:image" content="https://kzzlolz.github.io/kittt/3b606c3413d05adae8f4b37e5f7a9b5d.jpg">
 <meta property="og:url" content="https://kzzlolz.github.io/kittt/">
 <link rel="icon" type="image/png" href="./Untitled%20design%20(2).png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,17 +46,41 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 .music-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
 .music-heading strong{font:10px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:#ffd0dc}
 .music-heading span{font-size:13px;color:var(--accent)}
-.music iframe{display:block;width:100%;height:152px;border:0;border-radius:9px}
+.music iframe{display:block;width:100%;height:352px;border:0;border-radius:9px}
 .footer{margin-top:22px;color:#e7b8c4;font:500 9px/1.4 var(--mono);letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.footer-star{display:inline-block;color:#ff7895;font:inherit;filter:drop-shadow(0 0 7px #ff527b99);animation:none;transform:none;line-height:inherit}
+
+/* Gummy-style name motion: a soft, repeating squash and stretch. */
+h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
+@keyframes gummy-bounce{0%,100%{transform:translateY(0) scale(1,1)}18%{transform:translateY(-3px) scale(1.055,.94)}34%{transform:translateY(0) scale(.96,1.06)}50%{transform:translateY(-1px) scale(1.025,.98)}68%{transform:translateY(0) scale(1,1)}}
+.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#a51f43b8 0,transparent 55%),linear-gradient(145deg,#19070d,#310b16 55%,#17060c);transition:opacity .65s ease,visibility .65s ease}
+.intro:before{content:"";position:absolute;inset:0;opacity:.23;background-image:radial-gradient(#ffc1d0 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
+.intro-inner{position:relative;text-align:center;display:grid;justify-items:center;gap:18px}
+.intro-kicker{font:10px var(--mono);letter-spacing:3px;text-transform:uppercase;color:#f4b9c9}
+.intro-title{margin:0;color:#ffd8e1;font:700 clamp(38px,9vw,58px)/1 "Cormorant Garamond",serif;text-shadow:0 5px 22px #ff426b66;animation:intro-gummy 1.25s ease-in-out infinite}
+@keyframes intro-gummy{0%,100%{transform:scale(1,1)}25%{transform:scale(1.06,.93)}45%{transform:scale(.96,1.07)}65%{transform:scale(1.02,.99)}}
+.open-button{border:1px solid #ffb4c8aa;border-radius:999px;padding:13px 34px;background:linear-gradient(145deg,#ff789566,#d52c5b66);color:#fff0f4;font:500 11px var(--mono);letter-spacing:2px;cursor:pointer;box-shadow:0 8px 28px #0006,inset 0 1px #fff4;transition:transform .2s ease,box-shadow .2s ease}
+.open-button:hover,.open-button:focus-visible{transform:translateY(-3px);box-shadow:0 12px 32px #ff426b44,inset 0 1px #fff6;outline:2px solid #ffd5df;outline-offset:4px}
+body.is-open .intro{opacity:0;visibility:hidden;pointer-events:none}
+body:not(.is-open) .profile{visibility:hidden;opacity:0;transform:translateY(10px)}
+body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+@media(prefers-reduced-motion:reduce){h1,.intro-title{animation:none!important}.intro,.profile{transition:none!important}}
+
 @media(max-width:420px){.profile{padding:28px 19px 23px}.avatar-wrap{width:174px;height:174px}.avatar{width:128px;height:128px}.avatar-decoration{width:174px;height:174px}h1{font-size:29px}.social{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<section class="intro" id="intro" aria-label="Welcome">
+  <div class="intro-inner">
+    <div class="intro-kicker">a little corner of the internet</div>
+    <h2 class="intro-title">Kzz's space</h2>
+    <button class="open-button" id="open-profile" type="button">OPEN ✦</button>
+  </div>
+</section>
 <main class="profile">
   <div class="avatar-wrap">
-    <img class="avatar" src="./a63251e802ac0ddb324eff8318e16559.jpg" alt="Kzz's profile picture">
-    <img class="avatar-decoration" src="https://cdn.discordapp.com/avatar-decoration-presets/a_57807030ab60f7ac0c4a1998aa091bbf.png?size=512" alt="" aria-hidden="true">
+    <img class="avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzz's profile picture">
+    <img class="avatar-decoration" src="https://cdn.discordapp.com/avatar-decoration-presets/a_4786361f20944a2dfe2c55986ee79571.png?size=512&passthrough=true" alt="" aria-hidden="true">
   </div>
   <h1>K ᶻ 𝗓 𐰁 .ᐟ</h1>
   
@@ -76,11 +100,18 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
   </nav>
   <section class="music" aria-label="Music player">
     <div class="music-heading"><strong>currently listening ♫</strong><span>♪</span></div>
-    <iframe title="Kzz's Spotify playlist" src="https://open.spotify.com/embed/playlist/0KAuGGU4dEOi0QLP8rUrJJ?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <iframe id="spotify-player" title="Kzz's Spotify playlist" data-src="https://open.spotify.com/embed/playlist/0KAuGGU4dEOi0QLP8rUrJJ?utm_source=generator&theme=0&autoplay=1" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </section>
   <footer class="footer">© 2026 Kzz <span class="footer-star" aria-hidden="true">✦</span> All Rights Reserved</footer>
 </main>
 <script>
+/* Open the profile and initialize Spotify from the user's click. */
+document.getElementById("open-profile").addEventListener("click", () => {
+  document.body.classList.add("is-open");
+  const player = document.getElementById("spotify-player");
+  if (!player.src) player.src = player.dataset.src;
+});
+
 /* Keep the @ fixed; type in and out only the handle, with a smile at the end. */
 const titlePrefix = "@";
 const titleText = "kzzlolz";
