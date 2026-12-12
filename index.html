@@ -109,8 +109,8 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
   </nav>
   <section class="music" aria-label="Music player">
     <div class="music-track">
-      <strong id="track-title">Loading playlist...</strong>
-      <span id="track-artist">Spotify · Cinnamoroll blue</span>
+      <strong id="track-title"></strong>
+      <span id="track-artist"></span>
     </div>
     <div class="music-progress">
       <span id="track-current">0:00</span>
@@ -148,12 +148,12 @@ function formatTime(milliseconds) {
 async function showTrack(uri) {
   if (!uri || uri === currentTrackUri) return;
   currentTrackUri = uri;
-  trackTitle.textContent = "Now playing";
-  trackArtist.textContent = "Loading track details...";
+  trackTitle.textContent = "";
+  trackArtist.textContent = "";
   const match = uri.match(/^spotify:track:([A-Za-z0-9]+)$/);
   if (!match) {
-    trackTitle.textContent = "Spotify playlist";
-    trackArtist.textContent = "Now playing";
+    trackTitle.textContent = "";
+    trackArtist.textContent = "";
     return;
   }
   try {
@@ -162,12 +162,12 @@ async function showTrack(uri) {
     const response = await fetch(url);
     if (!response.ok) throw new Error("Track details unavailable");
     const data = await response.json();
-    trackTitle.textContent = data.title || "Now playing";
-    trackArtist.textContent = "Now playing on Spotify";
+    trackTitle.textContent = data.title || "";
+    trackArtist.textContent = "";
     document.getElementById("spotify-attribution").href = "https://open.spotify.com/track/" + match[1];
   } catch {
-    trackTitle.textContent = "Now playing";
-    trackArtist.textContent = "Spotify playlist";
+    trackTitle.textContent = "";
+    trackArtist.textContent = "";
   }
 }
 
