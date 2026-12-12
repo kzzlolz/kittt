@@ -101,16 +101,41 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
   </nav>
   <section class="music" aria-label="Music player">
     <div class="music-heading"><strong>currently listening ♫</strong><span>♪</span></div>
-    <iframe id="spotify-player" title="Kzz's Spotify playlist" src="https://open.spotify.com/embed/playlist/0KAuGGU4dEOi0QLP8rUrJJ?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
+    <div id="spotify-player" title="Kzz's Spotify playlist"></div>
   </section>
   <footer class="footer">© 2026 Kzz <span class="footer-star" aria-hidden="true">✦</span> All Rights Reserved</footer>
 </main>
 <script>
-/* Preload Spotify silently; request autoplay only after the visitor clicks OPEN. */
+/* Preload the Spotify Embed API and playlist behind the intro. */
+let spotifyController = null;
+let openRequested = false;
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  const element = document.getElementById("spotify-player");
+  const options = {
+    uri: "spotify:playlist:0KAuGGU4dEOi0QLP8rUrJJ",
+    width: "100%",
+    height: "152"
+  };
+
+  IFrameAPI.createController(element, options, (controller) => {
+    spotifyController = controller;
+    controller.addListener("ready", () => {
+      if (openRequested) controller.play();
+    });
+  });
+};
+
+const spotifyApiScript = document.createElement("script");
+spotifyApiScript.src = "https://open.spotify.com/embed/iframe-api/v1";
+spotifyApiScript.async = true;
+document.body.appendChild(spotifyApiScript);
+
+/* Start playback directly from the visitor's OPEN click. */
 document.getElementById("open-profile").addEventListener("click", () => {
-  const player = document.getElementById("spotify-player");
+  openRequested = true;
   document.body.classList.add("is-open");
-  player.src = player.src.split("&autoplay=")[0] + "&autoplay=1";
+  if (spotifyController) spotifyController.play();
 });
 
 /* Keep the @ fixed; type in and out only the handle, with a smile at the end. */
