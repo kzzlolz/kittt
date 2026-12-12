@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="./Untitled%20(500%20x%20500%20px)%20(1).png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#071521;--panel:#102b40;--panel2:#174764;--text:#effaff;--muted:#b7d5e5;--accent:#9bdcff;--line:#9bdcff33;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--serif:"Playfair Display",serif}
 *{box-sizing:border-box}
@@ -30,7 +30,6 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .avatar{position:relative;z-index:1;width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid #e8f8ff;box-shadow:0 10px 35px #0009,0 0 24px #68bdf399,0 0 0 7px #ff8eaa18}
 .avatar-decoration{position:absolute;z-index:2;width:190px;height:190px;inset:0;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 15px #68bdf399);transform:translateY(-1px) scale(.94)}
 h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",var(--serif);letter-spacing:.35px;margin:0 0 12px;padding:0 9px 7px;color:#bce8ff;background:linear-gradient(180deg,#ffffff 0%,#c9edff 23%,#8bd3ff 52%,#4aa8df 76%,#246b9d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #397eaa;filter:drop-shadow(0 2px 0 #245a7d) drop-shadow(0 5px 0 #173d59) drop-shadow(0 9px 13px #4aa8df88);transform-origin:50% 80%;animation:name-pop .7s cubic-bezier(.2,1.5,.45,1) both}
-@keyframes name-pop{0%{opacity:0;transform:scale(.72) translateY(9px)}65%{opacity:1;transform:scale(1.09) translateY(-2px)}82%{transform:scale(.97) translateY(1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 
 .bio{display:grid;gap:9px;color:#c5e6f5;font-size:13px;line-height:1.65;margin:0 0 23px}
 .bio p{margin:0}
@@ -42,7 +41,6 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 .social:focus-visible{outline:2px solid #d9f3ff;outline-offset:4px}
 .social:after{content:attr(data-label);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);padding:5px 8px;border:1px solid #a9e2ff66;border-radius:7px;background:#0b2234;color:#eaf8ff;font:10px var(--mono);white-space:nowrap;opacity:0;pointer-events:none;transition:.18s ease}
 .social:hover:after,.social:focus-visible:after{opacity:1;transform:translate(-50%,0)}
-.social span{font-size:14px}
 .music{width:100%;padding:14px 15px;border:1px solid #9bdcff66;border-radius:17px;background:linear-gradient(135deg,#367fa044,#9bdcff18 65%,#ffffff08);box-shadow:inset 0 1px #fff2,0 10px 28px #0004;text-align:left}
 .music-track{min-width:0;margin-bottom:12px}
 .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#effaff;font-size:13px;font-weight:700}
@@ -64,7 +62,6 @@ h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
 .intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#4c9fc7b8 0,transparent 55%),linear-gradient(145deg,#071521,#102b40 55%,#06111d);transition:opacity .65s ease,visibility .65s ease}
 .intro:before{content:"";position:absolute;inset:0;opacity:.23;background-image:radial-gradient(#d9f3ff 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
 .intro-inner{position:relative;text-align:center;display:grid;justify-items:center;gap:18px}
-.intro-kicker{font:10px var(--mono);letter-spacing:3px;text-transform:uppercase;color:#c7eaff}
 .open-text{color:#e5f6ff;font:500 12px var(--mono);letter-spacing:4px;cursor:pointer;text-shadow:0 5px 22px #68bdf366;user-select:none;transition:color .2s ease,text-shadow .2s ease}
 .open-text:hover,.open-text:focus-visible{color:#fff;outline:none;text-shadow:0 0 18px #9bdcff,0 5px 22px #68bdf366}
 body.is-open .intro{opacity:0;visibility:hidden;pointer-events:none}
