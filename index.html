@@ -49,9 +49,10 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 .music-track span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;color:#b7d8e8;font-size:11px}
 .music-progress{display:flex;align-items:center;gap:9px;color:#d8f2ff;font:10px var(--mono);font-variant-numeric:tabular-nums}
 .music-progress input{flex:1;min-width:0;height:4px;accent-color:#9bdcff;cursor:pointer}
-.music-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:12px}
-.music-controls button{display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;color:#c9edff;font-size:18px;cursor:pointer}
-.music-controls button.main-control{width:36px;height:36px;border-radius:50%;background:#9bdcff;color:#102b40;font-size:16px}
+.music-controls{display:flex;align-items:center;justify-content:center;margin-top:10px}
+.music-controls button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:#9bdcff;color:#102b40;font-size:16px;cursor:pointer}
+.music-attribution{display:block;margin-top:7px;text-align:center;color:#b7d8e8;font:9px var(--mono);letter-spacing:.5px;text-decoration:none}
+.music-attribution:hover{color:#effaff;text-decoration:underline}
 .music-controls button:focus-visible{outline:2px solid #d9f3ff;outline-offset:3px;border-radius:50%}
 .spotify-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important}
 .spotify-hidden iframe{width:1px!important;height:1px!important;border:0!important}
@@ -117,10 +118,9 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
       <span id="track-duration">0:00</span>
     </div>
     <div class="music-controls">
-      <button type="button" id="track-prev" aria-label="Previous track">⏮</button>
-      <button type="button" class="main-control" id="track-toggle" aria-label="Play or pause">▶</button>
-      <button type="button" id="track-next" aria-label="Next track">⏭</button>
+      <button type="button" id="track-toggle" aria-label="Play or pause">▶</button>
     </div>
+    <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
     <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
   </section>
   <footer class="footer">© 2026 Kzz <span class="footer-star" aria-hidden="true">✦</span> All Rights Reserved</footer>
@@ -163,7 +163,8 @@ async function showTrack(uri) {
     if (!response.ok) throw new Error("Track details unavailable");
     const data = await response.json();
     trackTitle.textContent = data.title || "Now playing";
-    trackArtist.textContent = data.author_name || "Spotify";
+    trackArtist.textContent = "Now playing on Spotify";
+    document.getElementById("spotify-attribution").href = "https://open.spotify.com/track/" + match[1];
   } catch {
     trackTitle.textContent = "Now playing";
     trackArtist.textContent = "Spotify playlist";
@@ -216,12 +217,6 @@ document.getElementById("open-profile").addEventListener("click", () => {
 
 trackToggle.addEventListener("click", () => {
   if (spotifyController) spotifyController.togglePlay();
-});
-document.getElementById("track-prev").addEventListener("click", () => {
-  if (spotifyController) spotifyController.previous();
-});
-document.getElementById("track-next").addEventListener("click", () => {
-  if (spotifyController) spotifyController.next();
 });
 trackSeek.addEventListener("input", () => {
   seeking = true;
