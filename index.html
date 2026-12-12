@@ -101,14 +101,16 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
   </nav>
   <section class="music" aria-label="Music player">
     <div class="music-heading"><strong>currently listening ♫</strong><span>♪</span></div>
-    <iframe id="spotify-player" title="Kzz's Spotify playlist" src="https://open.spotify.com/embed/playlist/0KAuGGU4dEOi0QLP8rUrJJ?utm_source=generator&theme=0&autoplay=1" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
+    <iframe id="spotify-player" title="Kzz's Spotify playlist" src="https://open.spotify.com/embed/playlist/0KAuGGU4dEOi0QLP8rUrJJ?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
   </section>
   <footer class="footer">© 2026 Kzz <span class="footer-star" aria-hidden="true">✦</span> All Rights Reserved</footer>
 </main>
 <script>
-/* Spotify loads behind the intro as soon as the page opens. */
+/* Preload Spotify silently; request autoplay only after the visitor clicks OPEN. */
 document.getElementById("open-profile").addEventListener("click", () => {
+  const player = document.getElementById("spotify-player");
   document.body.classList.add("is-open");
+  player.src = player.src.split("&autoplay=")[0] + "&autoplay=1";
 });
 
 /* Keep the @ fixed; type in and out only the handle, with a smile at the end. */
