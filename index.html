@@ -43,11 +43,18 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 .social:after{content:attr(data-label);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);padding:5px 8px;border:1px solid #a9e2ff66;border-radius:7px;background:#0b2234;color:#eaf8ff;font:10px var(--mono);white-space:nowrap;opacity:0;pointer-events:none;transition:.18s ease}
 .social:hover:after,.social:focus-visible:after{opacity:1;transform:translate(-50%,0)}
 .social span{font-size:14px}
-.music{width:100%;padding:15px;border:1px solid #ff9bb84d;border-radius:17px;background:linear-gradient(135deg,#367fa03d,#9bdcff10 65%,#ffffff08);box-shadow:inset 0 1px #fff2,0 10px 28px #0004;text-align:left}
-.music-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
-.music-heading strong{font:10px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:#d8f2ff}
-.music-heading span{font-size:13px;color:var(--accent)}
-.music iframe{display:block;width:100%;height:152px;border:0;border-radius:9px}
+.music{width:100%;padding:14px 15px;border:1px solid #9bdcff66;border-radius:17px;background:linear-gradient(135deg,#367fa044,#9bdcff18 65%,#ffffff08);box-shadow:inset 0 1px #fff2,0 10px 28px #0004;text-align:left}
+.music-track{min-width:0;margin-bottom:12px}
+.music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#effaff;font-size:13px;font-weight:700}
+.music-track span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;color:#b7d8e8;font-size:11px}
+.music-progress{display:flex;align-items:center;gap:9px;color:#d8f2ff;font:10px var(--mono);font-variant-numeric:tabular-nums}
+.music-progress input{flex:1;min-width:0;height:4px;accent-color:#9bdcff;cursor:pointer}
+.music-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:12px}
+.music-controls button{display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;color:#c9edff;font-size:18px;cursor:pointer}
+.music-controls button.main-control{width:36px;height:36px;border-radius:50%;background:#9bdcff;color:#102b40;font-size:16px}
+.music-controls button:focus-visible{outline:2px solid #d9f3ff;outline-offset:3px;border-radius:50%}
+.spotify-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important}
+.spotify-hidden iframe{width:1px!important;height:1px!important;border:0!important}
 .footer{margin-top:22px;color:#b7d8e8;font:500 9px/1.4 var(--mono);letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.footer-star{display:inline-block;color:#9bdcff;font:inherit;filter:drop-shadow(0 0 7px #68bdf399);animation:none;transform:none;line-height:inherit}
 
 /* Gummy-style name motion: a soft, repeating squash and stretch. */
@@ -100,28 +107,97 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
     <a class="social" data-label="Ubisoft" aria-label="Ubisoft" href="https://www.ubisoft.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.5 2 17.4 6.7 22 12.4 22c4.2 0 7.4-2.3 8.7-5.9-1.8 2.2-4.4 3.4-7.3 3.4-4.8 0-8.4-3.4-8.4-8 0-4.1 3.1-7.2 7.1-7.2 2.6 0 4.7 1.3 5.9 3.3C17 4.1 14.8 2 12 2Zm-.2 5.1c-2.7 0-4.8 2-4.8 4.6s2.1 4.6 4.8 4.6c2.4 0 4.3-1.6 4.7-3.9-.9 1.2-2.2 1.8-3.7 1.8-2.1 0-3.6-1.2-3.6-3 0-1.7 1.4-2.9 3.3-2.9.9 0 1.7.3 2.4.9-.6-1.3-1.7-2.1-3.1-2.1Z"/></svg></a>
   </nav>
   <section class="music" aria-label="Music player">
-    <div class="music-heading"><strong>currently listening ♫</strong><span>♪</span></div>
-    <div id="spotify-player" title="Kzz's Spotify playlist"></div>
+    <div class="music-track">
+      <strong id="track-title">Loading playlist...</strong>
+      <span id="track-artist">Spotify · Cinnamoroll blue</span>
+    </div>
+    <div class="music-progress">
+      <span id="track-current">0:00</span>
+      <input id="track-seek" type="range" min="0" max="100" value="0" aria-label="Seek through track">
+      <span id="track-duration">0:00</span>
+    </div>
+    <div class="music-controls">
+      <button type="button" id="track-prev" aria-label="Previous track">⏮</button>
+      <button type="button" class="main-control" id="track-toggle" aria-label="Play or pause">▶</button>
+      <button type="button" id="track-next" aria-label="Next track">⏭</button>
+    </div>
+    <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
   </section>
   <footer class="footer">© 2026 Kzz <span class="footer-star" aria-hidden="true">✦</span> All Rights Reserved</footer>
 </main>
 <script>
-/* Preload the Spotify Embed API and playlist behind the intro. */
+/* Keep Spotify playing in a tiny background embed and mirror its state in our custom bar. */
 let spotifyController = null;
 let openRequested = false;
+let currentTrackUri = "";
+let trackDuration = 0;
+let seeking = false;
+
+const trackTitle = document.getElementById("track-title");
+const trackArtist = document.getElementById("track-artist");
+const trackCurrent = document.getElementById("track-current");
+const trackDurationLabel = document.getElementById("track-duration");
+const trackSeek = document.getElementById("track-seek");
+const trackToggle = document.getElementById("track-toggle");
+
+function formatTime(milliseconds) {
+  const seconds = Math.max(0, Math.floor((milliseconds || 0) / 1000));
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+async function showTrack(uri) {
+  if (!uri || uri === currentTrackUri) return;
+  currentTrackUri = uri;
+  trackTitle.textContent = "Now playing";
+  trackArtist.textContent = "Loading track details...";
+  const match = uri.match(/^spotify:track:([A-Za-z0-9]+)$/);
+  if (!match) {
+    trackTitle.textContent = "Spotify playlist";
+    trackArtist.textContent = "Now playing";
+    return;
+  }
+  try {
+    const url = "https://open.spotify.com/oembed?url=" +
+      encodeURIComponent("https://open.spotify.com/track/" + match[1]);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Track details unavailable");
+    const data = await response.json();
+    trackTitle.textContent = data.title || "Now playing";
+    trackArtist.textContent = data.author_name || "Spotify";
+  } catch {
+    trackTitle.textContent = "Now playing";
+    trackArtist.textContent = "Spotify playlist";
+  }
+}
 
 window.onSpotifyIframeApiReady = (IFrameAPI) => {
   const element = document.getElementById("spotify-player");
   const options = {
     uri: "spotify:playlist:0KAuGGU4dEOi0QLP8rUrJJ",
-    width: "100%",
-    height: "152"
+    width: "1",
+    height: "1"
   };
 
   IFrameAPI.createController(element, options, (controller) => {
     spotifyController = controller;
     controller.addListener("ready", () => {
       if (openRequested) controller.play();
+    });
+    controller.addListener("playback_started", (event) => {
+      if (event.data && event.data.playingURI) showTrack(event.data.playingURI);
+    });
+    controller.addListener("playback_update", (event) => {
+      const state = event.data || {};
+      if (state.playingURI) showTrack(state.playingURI);
+      trackDuration = state.duration || trackDuration;
+      trackCurrent.textContent = formatTime(state.position);
+      trackDurationLabel.textContent = formatTime(trackDuration);
+      if (!seeking && trackDuration > 0) {
+        trackSeek.max = String(trackDuration);
+        trackSeek.value = String(state.position || 0);
+      }
+      trackToggle.textContent = state.isPaused ? "▶" : "Ⅱ";
+      trackToggle.setAttribute("aria-label", state.isPaused ? "Play" : "Pause");
     });
   });
 };
@@ -136,6 +212,24 @@ document.getElementById("open-profile").addEventListener("click", () => {
   openRequested = true;
   document.body.classList.add("is-open");
   if (spotifyController) spotifyController.play();
+});
+
+trackToggle.addEventListener("click", () => {
+  if (spotifyController) spotifyController.togglePlay();
+});
+document.getElementById("track-prev").addEventListener("click", () => {
+  if (spotifyController) spotifyController.previous();
+});
+document.getElementById("track-next").addEventListener("click", () => {
+  if (spotifyController) spotifyController.next();
+});
+trackSeek.addEventListener("input", () => {
+  seeking = true;
+  trackCurrent.textContent = formatTime(Number(trackSeek.value));
+});
+trackSeek.addEventListener("change", () => {
+  if (spotifyController) spotifyController.seek(Number(trackSeek.value) / 1000);
+  seeking = false;
 });
 
 /* Keep the @ fixed; type in and out only the handle, with a smile at the end. */
