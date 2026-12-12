@@ -62,8 +62,8 @@ h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
 .intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#4c9fc7b8 0,transparent 55%),linear-gradient(145deg,#071521,#102b40 55%,#06111d);transition:opacity .65s ease,visibility .65s ease}
 .intro:before{content:"";position:absolute;inset:0;opacity:.23;background-image:radial-gradient(#d9f3ff 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
 .intro-inner{position:relative;text-align:center;display:grid;justify-items:center;gap:18px}
-.open-text{color:#e5f6ff;font:500 12px var(--mono);letter-spacing:4px;cursor:pointer;text-shadow:0 5px 22px #68bdf366;user-select:none;transition:color .2s ease,text-shadow .2s ease}
-.open-text:hover,.open-text:focus-visible{color:#fff;outline:none;text-shadow:0 0 18px #9bdcff,0 5px 22px #68bdf366}
+.open-text{color:#e5f6ff;font:600 clamp(34px,8vw,52px)/1 var(--mono);letter-spacing:.22em;cursor:pointer;text-shadow:0 5px 28px #68bdf388;user-select:none;transition:color .2s ease,text-shadow .2s ease,transform .2s ease}
+.open-text:hover,.open-text:focus-visible{color:#fff;outline:none;text-shadow:0 0 24px #9bdcff,0 5px 28px #68bdf388;transform:scale(1.04)}
 body.is-open .intro{opacity:0;visibility:hidden;pointer-events:none}
 body:not(.is-open) .profile{visibility:hidden;opacity:0;transform:translateY(10px)}
 body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
