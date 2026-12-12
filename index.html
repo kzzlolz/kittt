@@ -65,14 +65,12 @@ h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
 .intro:before{content:"";position:absolute;inset:0;opacity:.23;background-image:radial-gradient(#d9f3ff 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
 .intro-inner{position:relative;text-align:center;display:grid;justify-items:center;gap:18px}
 .intro-kicker{font:10px var(--mono);letter-spacing:3px;text-transform:uppercase;color:#c7eaff}
-.intro-title{margin:0;color:#e5f6ff;font:700 clamp(38px,9vw,58px)/1 "Cormorant Garamond",serif;text-shadow:0 5px 22px #68bdf366;animation:none}
-
-.open-button{border:1px solid #c9edffaa;border-radius:999px;padding:13px 34px;background:linear-gradient(145deg,#9bdcff66,#438fbd66);color:#fff0f4;font:500 11px var(--mono);letter-spacing:2px;cursor:pointer;box-shadow:0 8px 28px #0006,inset 0 1px #fff4;transition:transform .2s ease,box-shadow .2s ease}
-.open-button:hover,.open-button:focus-visible{transform:translateY(-3px);box-shadow:0 12px 32px #ff426b44,inset 0 1px #fff6;outline:2px solid #d9f3ff;outline-offset:4px}
+.open-text{color:#e5f6ff;font:500 12px var(--mono);letter-spacing:4px;cursor:pointer;text-shadow:0 5px 22px #68bdf366;user-select:none;transition:color .2s ease,text-shadow .2s ease}
+.open-text:hover,.open-text:focus-visible{color:#fff;outline:none;text-shadow:0 0 18px #9bdcff,0 5px 22px #68bdf366}
 body.is-open .intro{opacity:0;visibility:hidden;pointer-events:none}
 body:not(.is-open) .profile{visibility:hidden;opacity:0;transform:translateY(10px)}
 body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
-@media(prefers-reduced-motion:reduce){h1,.intro-title{animation:none!important}.intro,.profile{transition:none!important}}
+@media(prefers-reduced-motion:reduce){h1{animation:none!important}.intro,.profile{transition:none!important}}
 
 @media(max-width:420px){.profile{padding:28px 19px 23px}.avatar-wrap{width:174px;height:174px}.avatar{width:128px;height:128px}.avatar-decoration{width:174px;height:174px}h1{font-size:29px}.social{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -81,8 +79,7 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
 <body>
 <section class="intro" id="intro" aria-label="Welcome">
   <div class="intro-inner">
-    <h2 class="intro-title">Kzz's space</h2>
-    <button class="open-button" id="open-profile" type="button">OPEN ✦</button>
+    <span class="open-text" id="open-profile" role="button" tabindex="0">OPEN</span>
   </div>
 </section>
 <main class="profile">
@@ -208,10 +205,18 @@ spotifyApiScript.async = true;
 document.body.appendChild(spotifyApiScript);
 
 /* Start playback directly from the visitor's OPEN click. */
-document.getElementById("open-profile").addEventListener("click", () => {
+const openProfile = document.getElementById("open-profile");
+function openTheProfile() {
   openRequested = true;
   document.body.classList.add("is-open");
   if (spotifyController) spotifyController.play();
+}
+openProfile.addEventListener("click", openTheProfile);
+openProfile.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openTheProfile();
+  }
 });
 
 trackToggle.addEventListener("click", () => {
@@ -226,28 +231,8 @@ trackSeek.addEventListener("change", () => {
   seeking = false;
 });
 
-/* Keep the @ fixed; type in and out only the handle, with a smile at the end. */
-const titlePrefix = "@";
-const titleText = "kzzlolz";
-const titleSmile = " :)";
-let titleLength = 0;
-let deleting = false;
-function typeTitle() {
-  const fullSuffix = titleText + titleSmile;
-  if (!deleting) {
-    titleLength = Math.min(titleLength + 1, fullSuffix.length);
-    document.title = titlePrefix + fullSuffix.slice(0, titleLength) + (titleLength < fullSuffix.length ? "|" : "");
-    if (titleLength === fullSuffix.length) { deleting = true; setTimeout(typeTitle, 1900); }
-    else setTimeout(typeTitle, 170);
-    return;
-  }
-  titleLength = Math.max(0, titleLength - 1);
-  document.title = titlePrefix + fullSuffix.slice(0, titleLength) + (titleLength > 0 ? "|" : "");
-  if (titleLength === 0) { document.title = titlePrefix; deleting = false; setTimeout(typeTitle, 700); }
-  else setTimeout(typeTitle, 95);
-}
-document.title = titlePrefix;
-typeTitle();
+/* Keep the browser tab visually blank with a zero-width space. */
+document.title = "\u200B";
 
 /* Show the next midnight in Singapore, converted to each visitor's local timezone. */
 const midnightLabel = document.getElementById("midnight-time");
