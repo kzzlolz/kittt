@@ -42,7 +42,7 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 @keyframes clock-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .world-clock-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:#d9f3ff;font:10px var(--mono);letter-spacing:1px;text-transform:uppercase}
 .world-clock-close{border:0;background:transparent;color:#d9f3ff;font-size:19px;line-height:1;cursor:pointer}
-.world-clock-cities{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.world-clock-cities{display:grid;grid-template-columns:1fr 1fr;gap:10px}.world-clock-cities.single{grid-template-columns:1fr}.world-clock-city[hidden]{display:none}
 .world-clock-city{min-width:0;padding:11px 9px;border:1px solid #9bdcff33;border-radius:12px;background:#9bdcff0d}
 .world-clock-country{display:flex;align-items:center;gap:6px;min-height:20px;color:#eaf8ff;font-size:11px;font-weight:700}
 .world-clock-flag{font-size:16px}
@@ -116,8 +116,8 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
       <span>World clock</span>
       <button class="world-clock-close" id="world-clock-close" type="button" aria-label="Close world clock">×</button>
     </div>
-    <div class="world-clock-cities">
-      <section class="world-clock-city" aria-label="Your country, Singapore">
+    <div class="world-clock-cities" id="world-clock-cities">
+      <section class="world-clock-city" aria-label="Singapore">
         <div class="world-clock-country"><span class="world-clock-flag">🇸🇬</span><span>Singapore</span></div>
         <time class="world-clock-time" id="clock-singapore-time">--:--</time>
         <span class="world-clock-date" id="clock-singapore-date">Loading date…</span>
@@ -131,12 +131,13 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
       </section>
     </div>
     <div class="world-clock-select-wrap">
-      <label for="world-clock-search">Choose their country</label>
+      <label for="world-clock-search">Change your country</label>
       <input class="world-clock-search" id="world-clock-search" type="search" list="world-clock-country-list" placeholder="Search any country…" autocomplete="off">
       <datalist id="world-clock-country-list"></datalist>
       <p class="world-clock-hint" id="world-clock-hint">Your selection is saved on this device.</p>
     </div>
-  </div>\n  <nav class="socials" aria-label="Social links">
+  </div>
+  <nav class="socials" aria-label="Social links">
     <a class="social" data-label="Roblox" aria-label="Roblox" href="https://www.roblox.com/users/3995400998/profile" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.2 22 5.1l-2.9 16.7L2.3 19 5.2 2.2Zm5.1 6.1-1 5.5 5.5 1 1-5.5-5.5-1Z"/></svg></a>
     <a class="social" data-label="Twitch" aria-label="Twitch" href="https://www.twitch.tv/1kittykats1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h18v13l-5 5h-4l-3 3H7v-3H2V6l2-4Zm1 2L4 7v11h5v3l3-3h5l3-3V4H5Zm5 3h2v6h-2V7Zm5 0h2v6h-2V7Z"/></svg></a>
     <a class="social" data-label="Discord" aria-label="Discord" href="https://discord.com/users/1209411379178635345" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.8 13.3 1.2 17.2a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.1-12ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
@@ -284,6 +285,8 @@ trackSeek.addEventListener("change", () => {
   if (!trigger || !panel || !search || !list) return;
 
   const savedCodeKey = "kittt-world-clock-country";
+  const cities = document.getElementById("world-clock-cities");
+  const visitorCard = document.getElementById("clock-visitor-time").closest(".world-clock-city");
   const visitorTime = document.getElementById("clock-visitor-time");
   const visitorDate = document.getElementById("clock-visitor-date");
   const visitorName = document.getElementById("clock-visitor-name");
@@ -312,6 +315,9 @@ trackSeek.addEventListener("change", () => {
     singaporeTime.textContent = formatClock(singaporeZone,timeOptions);
     singaporeDate.textContent = formatClock(singaporeZone,dateOptions);
     if (selected) {
+      const sameCountry = selected.code === "SG";
+      visitorCard.hidden = sameCountry;
+      cities.classList.toggle("single", sameCountry);
       visitorTime.textContent = formatClock(selected.zone,timeOptions);
       visitorDate.textContent = formatClock(selected.zone,dateOptions);
       visitorName.textContent = selected.name;
