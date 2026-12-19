@@ -406,7 +406,9 @@ trackSeek.addEventListener("change", () => {
   updateClocks();
   loadCountries();
   setInterval(updateClocks,1000);
-})();\n\n/* Keep the browser tab visually blank with a zero-width space. */
+})();
+
+/* Keep the browser tab visually blank with a zero-width space. */
 document.title = "\u200B";
 
 /* Show the next midnight in Singapore, converted to each visitor's local timezone. */
