@@ -56,7 +56,6 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 .music-attribution{display:block;margin-top:7px;text-align:center;color:#b7d8e8;font:9px var(--mono);letter-spacing:.5px;text-decoration:none}
 .music-attribution:hover{color:#effaff;text-decoration:underline}
 .music-controls button:focus-visible{outline:2px solid #d9f3ff;outline-offset:3px;border-radius:50%}
-.music-volume-note{margin:12px 0 0;text-align:center;color:#b7d8e8;font:9px var(--mono);letter-spacing:.2px}
 .spotify-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important}
 .spotify-hidden iframe{width:1px!important;height:1px!important;border:0!important}
 .footer{margin-top:22px;color:#b7d8e8;font:500 9px/1.4 var(--mono);letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.footer-star{display:inline-block;color:#9bdcff;font:inherit;filter:drop-shadow(0 0 7px #68bdf399);animation:none;transform:none;line-height:inherit}
@@ -119,7 +118,6 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
     <div class="music-controls">
       <button type="button" id="track-toggle" aria-label="Play or pause">▶</button>
     </div>
-    <p class="music-volume-note">Adjust volume using your device controls.</p>
     <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
     <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
   </section>
