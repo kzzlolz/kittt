@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b40">
+<title>World Clock · @kzzlolz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071521;--panel:#102b40;--text:#effaff;--muted:#b7d5e5;--accent:#9bdcff;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:36px 18px;color:var(--text);font-family:var(--sans);background:radial-gradient(ellipse at 50% 0%,#4c9fc788 0,transparent 48%),linear-gradient(145deg,#071521,#102b40 55%,#06111d)}
+main{width:min(100%,720px);margin:6vh auto;padding:30px;border:1px solid #a9e2ff66;border-radius:24px;background:linear-gradient(145deg,#28658bef,#0b2234f7);box-shadow:0 28px 90px #000b}
+a{color:#bce8ff;text-decoration:none}a:hover{text-decoration:underline}
+.eyebrow{font:10px var(--mono);letter-spacing:2px;color:#b7d8e8;text-transform:uppercase}
+h1{margin:8px 0 6px;font:700 clamp(32px,7vw,46px)/1.1 "Cormorant Garamond",serif;color:#c9edff}
+.sub{margin:0 0 24px;color:#c5e6f5;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{padding:18px;border:1px solid #9bdcff44;border-radius:16px;background:#07152166;min-width:0}
+.country{font-size:13px;font-weight:700;color:#eaf8ff}.flag{font-size:19px;margin-right:7px}
+.time{display:block;margin:12px 0 5px;font:500 clamp(25px,6vw,34px)/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.date,.zone{display:block;color:#b7d8e8;font:10px/1.6 var(--mono);overflow-wrap:anywhere}
+label{display:block;margin:22px 0 7px;color:#c9edff;font:10px var(--mono);letter-spacing:1px;text-transform:uppercase}
+input{width:100%;padding:12px;border:1px solid #9bdcff66;border-radius:10px;background:#071521;color:#effaff;font:12px var(--sans);outline:none}
+input:focus{border-color:#c9edff;box-shadow:0 0 0 2px #9bdcff22}
+.hint{color:#b7d8e8;font:10px/1.5 var(--mono)}.back{display:inline-block;margin-top:25px;font:11px var(--mono)}
+@media(max-width:420px){main{padding:22px 16px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">A little feature of the web</div>
+<h1>World Clock</h1>
+<p class="sub">Keep Singapore time close, and check the time anywhere else in the world.</p>
+<div class="grid">
+<section class="card"><div class="country"><span class="flag">🇸🇬</span>Singapore</div><time class="time" id="sg-time">--:--</time><span class="date" id="sg-date">Loading…</span><span class="zone">Asia/Singapore · UTC+8</span></section>
+<section class="card"><div class="country"><span class="flag" id="other-flag">🌍</span><span id="other-name">Choose a location</span></div><time class="time" id="other-time">--:--</time><span class="date" id="other-date">Select a country or city below.</span><span class="zone" id="other-zone"></span></section>
+</div>
+<label for="location-search">Find a country or city</label>
+<input id="location-search" list="location-list" placeholder="Search e.g. Japan — Tokyo" autocomplete="off">
+<datalist id="location-list"></datalist>
+<p class="hint" id="hint">Your chosen location is saved on this device.</p>
+<a class="back" href="./index.html">← Back to profile</a>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const search = $("location-search"), list = $("location-list"), hint = $("hint");
+let locations = [], selected = null;
+const key = "kittt-world-clock-zone";
+const flagFor = code => code ? String.fromCodePoint(...code.toUpperCase().split("").map(c=>127397+c.charCodeAt(0))) : "🌍";
+const nameFor = code => {try{return new Intl.DisplayNames([navigator.language||"en"],{type:"region"}).of(code)||code}catch{return code}};
+const cityFor = zone => zone.split("/").slice(1).join("/").replace(/_/g," ").replace(/\b(\w)/g, c=>c.toUpperCase());
+const fmt = (zone,opts) => new Intl.DateTimeFormat(undefined,{...opts,timeZone:zone}).format(new Date());
+function update(){
+const t={hour:"2-digit",minute:"2-digit"},d={weekday:"short",day:"numeric",month:"short",year:"numeric"};
+$("sg-time").textContent=fmt("Asia/Singapore",t);$("sg-date").textContent=fmt("Asia/Singapore",d);
+if(selected){$("other-time").textContent=fmt(selected.zone,t);$("other-date").textContent=fmt(selected.zone,d);$("other-name").textContent=selected.name+" · "+selected.city;$("other-flag").textContent=flagFor(selected.code);$("other-zone").textContent=selected.zone;}
+}
+function choose(item,save=true){if(!item)return;selected=item;search.value=item.label;if(save){try{localStorage.setItem(key,item.zone)}catch{}}update();}
+async function load(){
+try{
+const [cr,zr]=await Promise.all([fetch("https://restcountries.com/v3.1/all?fields=name,cca2"),fetch("https://raw.githubusercontent.com/eggert/tz/main/zone.tab")]);
+if(!cr.ok||!zr.ok)throw Error();
+const [data,txt]=await Promise.all([cr.json(),zr.text()]);
+const names=new Map(data.map(c=>[c.cca2,c.name?.common||nameFor(c.cca2)]));
+locations=txt.split("\n").filter(l=>l&&!l.startsWith("#")).map(l=>{const f=l.split("\t"),code=f[0],zone=f[2],name=names.get(code)||nameFor(code),city=cityFor(zone);return {code,zone,name,city,label:name+" — "+city};}).filter(x=>x.zone).sort((a,b)=>a.label.localeCompare(b.label));
+locations.forEach(x=>{const o=document.createElement("option");o.value=x.label;list.appendChild(o)});
+const saved=(()=>{try{return localStorage.getItem(key)}catch{return null}})();
+const browser=Intl.DateTimeFormat().resolvedOptions().timeZone;
+choose(locations.find(x=>x.zone===saved)||locations.find(x=>x.zone===browser)||locations.find(x=>x.code==="US"&&x.city==="New York")||locations[0],false);
+hint.textContent="Search by country or city. Your selection is saved on this device.";
+}catch{locations=[{code:"US",name:"United States",city:"New York",zone:"America/New_York",label:"United States — New York"},{code:"GB",name:"United Kingdom",city:"London",zone:"Europe/London",label:"United Kingdom — London"},{code:"JP",name:"Japan",city:"Tokyo",zone:"Asia/Tokyo",label:"Japan — Tokyo"},{code:"AU",name:"Australia",city:"Sydney",zone:"Australia/Sydney",label:"Australia — Sydney"},{code:"SG",name:"Singapore",city:"Singapore",zone:"Asia/Singapore",label:"Singapore — Singapore"}];locations.forEach(x=>{const o=document.createElement("option");o.value=x.label;list.appendChild(o)});choose(locations[0],false);hint.textContent="Limited location list: country data could not be loaded.";}
+}
+search.addEventListener("change",()=>{const q=search.value.trim().toLocaleLowerCase();const item=locations.find(x=>x.label.toLocaleLowerCase()===q||x.name.toLocaleLowerCase()===q||x.zone.toLocaleLowerCase()===q);if(item)choose(item);else hint.textContent="Choose a location from the suggestions.";});
+update();load();setInterval(update,1000);
+})();
+</script></body></html>
