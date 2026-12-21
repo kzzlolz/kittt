@@ -145,7 +145,7 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
   <h2>World Clock</h2>
   <div class="clock-grid">
     <section class="clock-card">
-      <div class="clock-country"><span class="clock-flag" id="my-flag">🌍</span><span id="my-name">My country</span></div>
+      <div class="clock-country"><span class="clock-flag" id="my-flag">🇸🇬</span><span id="my-name">Singapore</span></div>
       <time class="clock-time" id="my-time">--:--</time>
       <span class="clock-date" id="my-date">Detecting your timezone…</span>
       <span class="clock-zone" id="my-zone"></span>
@@ -305,13 +305,13 @@ function updateMidnightForVisitor() {
 updateMidnightForVisitor();
 setInterval(updateMidnightForVisitor, 60 * 1000);
 
-/* Inline world clock: visitor's country beside the country they choose. */
+/* Kzz's Singapore time beside the visitor's local country/time. */
 (() => {
   const $ = id => document.getElementById(id);
   const search = $("location-search"), list = $("location-list");
-  const myZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  let locations = [], selected = null, myLocation = null;
-  const key = "kittt-world-clock-zone";
+  const myZone = "Asia/Singapore";
+  const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  let locations = [], selected = null;
   const flagFor = code => code ? String.fromCodePoint(...code.toUpperCase().split("").map(c => 127397 + c.charCodeAt(0))) : "🌍";
   const nameFor = code => {
     try { return new Intl.DisplayNames([navigator.language || "en"], {type:"region"}).of(code) || code; }
@@ -322,39 +322,33 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   const timeOptions = {hour:"2-digit",minute:"2-digit"};
   const dateOptions = {weekday:"short",day:"numeric",month:"short",year:"numeric"};
 
-  function update(){
+  function render(){
     $("my-time").textContent = fmt(myZone,timeOptions);
     $("my-date").textContent = fmt(myZone,dateOptions);
-    $("my-zone").textContent = myZone;
-    if(myLocation){
-      $("my-name").textContent = myLocation.name;
-      $("my-flag").textContent = flagFor(myLocation.code);
-    } else {
-      $("my-name").textContent = "My country";
-      $("my-flag").textContent = "🌍";
-    }
+    $("my-name").textContent = "Singapore";
+    $("my-flag").textContent = "🇸🇬";
+    $("my-zone").textContent = "Asia/Singapore · UTC+8";
 
     if(selected){
       $("other-time").textContent = fmt(selected.zone,timeOptions);
       $("other-date").textContent = fmt(selected.zone,dateOptions);
-      $("other-name").textContent = selected.name + " · " + selected.city;
+      $("other-name").textContent = selected.name + (selected.city ? " · " + selected.city : "");
       $("other-flag").textContent = flagFor(selected.code);
       $("other-zone").textContent = selected.zone;
     } else {
       $("other-time").textContent = "--:--";
-      $("other-date").textContent = "Choose a country or city below.";
+      $("other-date").textContent = "Detecting visitor's country…";
       $("other-name").textContent = "Their country";
       $("other-flag").textContent = "🌍";
       $("other-zone").textContent = "";
     }
   }
 
-  function choose(item,save=true){
+  function choose(item){
     if(!item)return;
     selected=item;
     search.value=item.label;
-    if(save){try{localStorage.setItem(key,item.zone)}catch{}}
-    update();
+    render();
   }
 
   async function load(){
@@ -368,13 +362,6 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
         return {code,zone,name,city,label:name+" — "+city};
       }).filter(item=>item.zone);
 
-      const own=locations.find(item=>item.zone===myZone);
-      if(own)myLocation=own;
-      else {
-        const region=myZone.split("/")[0];
-        myLocation={code:"",name:region==="UTC"?"UTC":"Local time",city:cityFor(myZone),zone:myZone};
-      }
-
       locations.sort((a,b)=>a.label.localeCompare(b.label));
       locations.forEach(item=>{
         const option=document.createElement("option");
@@ -382,13 +369,21 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
         list.appendChild(option);
       });
 
-      let saved=null;
-      try{saved=localStorage.getItem(key)}catch{}
-      if(saved)choose(locations.find(item=>item.zone===saved),false);
+      // Default the visitor clock to the visitor's own timezone on every page load.
+      const visitor=locations.find(item=>item.zone===visitorZone);
+      if(visitor) selected=visitor;
+      else {
+        const region=visitorZone.split("/")[0];
+        const fallbackName=region==="UTC"?"UTC":"Local time";
+        selected={code:"",name:fallbackName,city:cityFor(visitorZone),zone:visitorZone,label:fallbackName+" — "+cityFor(visitorZone)};
+      }
     }catch{
-      myLocation={code:"",name:"My local timezone",city:cityFor(myZone),zone:myZone};
+      const region=visitorZone.split("/")[0];
+      const fallbackName=region==="UTC"?"UTC":"Local time";
+      selected={code:"",name:fallbackName,city:cityFor(visitorZone),zone:visitorZone,label:fallbackName+" — "+cityFor(visitorZone)};
     }
-    update();
+    search.value="";
+    render();
   }
 
   search.addEventListener("change",()=>{
@@ -402,9 +397,9 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
     if(item)choose(item);
   });
 
-  update();
+  render();
   load();
-  setInterval(update,1000);
+  setInterval(render,1000);
 })();
 
 </script>
