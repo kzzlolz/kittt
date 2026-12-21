@@ -56,6 +56,9 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 .music-attribution{display:block;margin-top:7px;text-align:center;color:#b7d8e8;font:9px var(--mono);letter-spacing:.5px;text-decoration:none}
 .music-attribution:hover{color:#effaff;text-decoration:underline}
 .music-controls button:focus-visible{outline:2px solid #d9f3ff;outline-offset:3px;border-radius:50%}
+.music-volume{display:flex;align-items:center;gap:9px;margin-top:12px;color:#d8f2ff;font:10px var(--mono)}
+.music-volume input{flex:1;min-width:0;height:4px;accent-color:#9bdcff;cursor:pointer}
+.music-volume output{width:34px;text-align:right;font-variant-numeric:tabular-nums}
 .spotify-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important}
 .spotify-hidden iframe{width:1px!important;height:1px!important;border:0!important}
 .footer{margin-top:22px;color:#b7d8e8;font:500 9px/1.4 var(--mono);letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.footer-star{display:inline-block;color:#9bdcff;font:inherit;filter:drop-shadow(0 0 7px #68bdf399);animation:none;transform:none;line-height:inherit}
@@ -118,6 +121,11 @@ body.is-open .profile{visibility:visible;opacity:1;transform:none;transition:opa
     <div class="music-controls">
       <button type="button" id="track-toggle" aria-label="Play or pause">▶</button>
     </div>
+    <div class="music-volume">
+      <label for="track-volume" aria-hidden="true">VOL</label>
+      <input id="track-volume" type="range" min="0" max="100" value="25" aria-label="Music volume">
+      <output id="track-volume-value" for="track-volume">25%</output>
+    </div>
     <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
     <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
   </section>
@@ -137,6 +145,9 @@ const trackCurrent = document.getElementById("track-current");
 const trackDurationLabel = document.getElementById("track-duration");
 const trackSeek = document.getElementById("track-seek");
 const trackToggle = document.getElementById("track-toggle");
+const trackVolume = document.getElementById("track-volume");
+const trackVolumeValue = document.getElementById("track-volume-value");
+let volumeLevel = 25;
 
 function formatTime(milliseconds) {
   const seconds = Math.max(0, Math.floor((milliseconds || 0) / 1000));
@@ -180,6 +191,7 @@ window.onSpotifyIframeApiReady = (IFrameAPI) => {
   IFrameAPI.createController(element, options, (controller) => {
     spotifyController = controller;
     controller.addListener("ready", () => {
+      controller.setVolume(volumeLevel / 100);
       if (openRequested) controller.play();
     });
     controller.addListener("playback_started", (event) => {
@@ -223,6 +235,11 @@ openProfile.addEventListener("keydown", (event) => {
 
 trackToggle.addEventListener("click", () => {
   if (spotifyController) spotifyController.togglePlay();
+});
+trackVolume.addEventListener("input", () => {
+  volumeLevel = Number(trackVolume.value);
+  trackVolumeValue.textContent = volumeLevel + "%";
+  if (spotifyController) spotifyController.setVolume(volumeLevel / 100);
 });
 trackSeek.addEventListener("input", () => {
   seeking = true;
