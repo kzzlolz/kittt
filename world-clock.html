@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b40">
-<title>World Clock · @kzzlolz</title>
+<title>World Clock</title>
+<link rel="icon" type="image/png" href="./Untitled%20(500%20x%20500%20px)%20(1).png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
@@ -29,9 +30,7 @@ input:focus{border-color:#c9edff;box-shadow:0 0 0 2px #9bdcff22}
 </style>
 </head>
 <body><main>
-<div class="eyebrow">A little feature of the web</div>
 <h1>World Clock</h1>
-<p class="sub">Keep Singapore time close, and check the time anywhere else in the world.</p>
 <div class="grid">
 <section class="card"><div class="country"><span class="flag">🇸🇬</span>Singapore</div><time class="time" id="sg-time">--:--</time><span class="date" id="sg-date">Loading…</span><span class="zone">Asia/Singapore · UTC+8</span></section>
 <section class="card"><div class="country"><span class="flag" id="other-flag">🌍</span><span id="other-name">Choose a location</span></div><time class="time" id="other-time">--:--</time><span class="date" id="other-date">Select a country or city below.</span><span class="zone" id="other-zone"></span></section>
@@ -39,8 +38,7 @@ input:focus{border-color:#c9edff;box-shadow:0 0 0 2px #9bdcff22}
 <label for="location-search">Find a country or city</label>
 <input id="location-search" list="location-list" placeholder="Search e.g. Japan — Tokyo" autocomplete="off">
 <datalist id="location-list"></datalist>
-<p class="hint" id="hint">Your chosen location is saved on this device.</p>
-<a class="back" href="./index.html">← Back to profile</a>
+
 </main>
 <script>
 (() => {
@@ -60,19 +58,18 @@ if(selected){$("other-time").textContent=fmt(selected.zone,t);$("other-date").te
 function choose(item,save=true){if(!item)return;selected=item;search.value=item.label;if(save){try{localStorage.setItem(key,item.zone)}catch{}}update();}
 async function load(){
 try{
-const [cr,zr]=await Promise.all([fetch("https://restcountries.com/v3.1/all?fields=name,cca2"),fetch("https://raw.githubusercontent.com/eggert/tz/main/zone.tab")]);
-if(!cr.ok||!zr.ok)throw Error();
-const [data,txt]=await Promise.all([cr.json(),zr.text()]);
-const names=new Map(data.map(c=>[c.cca2,c.name?.common||nameFor(c.cca2)]));
-locations=txt.split("\n").filter(l=>l&&!l.startsWith("#")).map(l=>{const f=l.split("\t"),code=f[0],zone=f[2],name=names.get(code)||nameFor(code),city=cityFor(zone);return {code,zone,name,city,label:name+" — "+city};}).filter(x=>x.zone).sort((a,b)=>a.label.localeCompare(b.label));
+const zr=await fetch("https://raw.githubusercontent.com/eggert/tz/main/zone.tab");
+if(!zr.ok)throw Error();
+const txt=await zr.text();
+locations=txt.split("\n").filter(l=>l&&!l.startsWith("#")).map(l=>{const f=l.split("\t"),code=f[0],zone=f[2],name=nameFor(code),city=cityFor(zone);return {code,zone,name,city,label:name+" — "+city};}).filter(x=>x.zone).sort((a,b)=>a.label.localeCompare(b.label));
 locations.forEach(x=>{const o=document.createElement("option");o.value=x.label;list.appendChild(o)});
 const saved=(()=>{try{return localStorage.getItem(key)}catch{return null}})();
 const browser=Intl.DateTimeFormat().resolvedOptions().timeZone;
 choose(locations.find(x=>x.zone===saved)||locations.find(x=>x.zone===browser)||locations.find(x=>x.code==="US"&&x.city==="New York")||locations[0],false);
-hint.textContent="Search by country or city. Your selection is saved on this device.";
-}catch{locations=[{code:"US",name:"United States",city:"New York",zone:"America/New_York",label:"United States — New York"},{code:"GB",name:"United Kingdom",city:"London",zone:"Europe/London",label:"United Kingdom — London"},{code:"JP",name:"Japan",city:"Tokyo",zone:"Asia/Tokyo",label:"Japan — Tokyo"},{code:"AU",name:"Australia",city:"Sydney",zone:"Australia/Sydney",label:"Australia — Sydney"},{code:"SG",name:"Singapore",city:"Singapore",zone:"Asia/Singapore",label:"Singapore — Singapore"}];locations.forEach(x=>{const o=document.createElement("option");o.value=x.label;list.appendChild(o)});choose(locations[0],false);hint.textContent="Limited location list: country data could not be loaded.";}
+
+}catch{locations=[{code:"US",name:"United States",city:"New York",zone:"America/New_York",label:"United States — New York"},{code:"GB",name:"United Kingdom",city:"London",zone:"Europe/London",label:"United Kingdom — London"},{code:"JP",name:"Japan",city:"Tokyo",zone:"Asia/Tokyo",label:"Japan — Tokyo"},{code:"AU",name:"Australia",city:"Sydney",zone:"Australia/Sydney",label:"Australia — Sydney"},{code:"SG",name:"Singapore",city:"Singapore",zone:"Asia/Singapore",label:"Singapore — Singapore"}];locations.forEach(x=>{const o=document.createElement("option");o.value=x.label;list.appendChild(o)});choose(locations[0],false);}
 }
-search.addEventListener("change",()=>{const q=search.value.trim().toLocaleLowerCase();const item=locations.find(x=>x.label.toLocaleLowerCase()===q||x.name.toLocaleLowerCase()===q||x.zone.toLocaleLowerCase()===q);if(item)choose(item);else hint.textContent="Choose a location from the suggestions.";});
+search.addEventListener("change",()=>{const q=search.value.trim().toLocaleLowerCase();const item=locations.find(x=>x.label.toLocaleLowerCase()===q||x.name.toLocaleLowerCase()===q||x.zone.toLocaleLowerCase()===q);if(item)choose(item);});
 update();load();setInterval(update,1000);
 })();
 </script></body></html>
