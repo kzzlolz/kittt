@@ -158,8 +158,9 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
     </section>
   </div>
   <label class="clock-label" for="location-search">Find a country or city</label>
-  <input class="clock-search" id="location-search" list="location-list" placeholder="Search e.g. Japan — Tokyo" autocomplete="off">
+  <input class="clock-search" id="location-search" list="location-list" placeholder="Search any city, e.g. Havelock" autocomplete="off">
   <datalist id="location-list"></datalist>
+  <span class="clock-date" id="location-hint" aria-live="polite">Search cities worldwide.</span>
 </aside>
 </div>
 <script>
@@ -386,15 +387,85 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
     render();
   }
 
-  search.addEventListener("change",()=>{
+  const hint = $("location-hint");
+  let cityResults = [];
+  let searchTimer = null;
+  let activeSearch = null;
+
+  function addOptions(items){
+    list.replaceChildren();
+    [...locations,...items].forEach(item=>{
+      const option=document.createElement("option");
+      option.value=item.label;
+      list.appendChild(option);
+    });
+  }
+
+  async function searchCities(query){
+    if(activeSearch)activeSearch.abort();
+    activeSearch=new AbortController();
+    const signal=activeSearch.signal;
+    try{
+      const url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(query)+"&count=12&language=en&format=json";
+      const response=await fetch(url,{signal});
+      if(!response.ok)throw Error("City search unavailable");
+      const data=await response.json();
+      if(signal.aborted)return;
+      cityResults=(data.results||[]).filter(item=>item.timezone).map(item=>{
+        const code=item.country_code||"";
+        const country=code?nameFor(code):(item.country||"");
+        const city=[item.name,item.admin1].filter(Boolean).join(", ");
+        return {
+          code,
+          zone:item.timezone,
+          name:country||item.name,
+          city,
+          label:(country?country+" — ":"")+city
+        };
+      });
+      addOptions(cityResults);
+      hint.textContent=cityResults.length
+        ? "Select a city to view its local time."
+        : "No matching cities found. Try another spelling.";
+    }catch(error){
+      if(error.name!=="AbortError")hint.textContent="City search is temporarily unavailable. You can still choose a listed timezone.";
+    }
+  }
+
+  search.addEventListener("input",()=>{
+    const query=search.value.trim();
+    clearTimeout(searchTimer);
+    if(query.length<2){
+      cityResults=[];
+      addOptions([]);
+      hint.textContent="Search cities worldwide.";
+      return;
+    }
+    hint.textContent="Searching cities…";
+    searchTimer=setTimeout(()=>searchCities(query),300);
+  });
+
+  search.addEventListener("change",async()=>{
     const query=search.value.trim().toLocaleLowerCase();
-    const item=locations.find(item=>
+    let item=[...cityResults,...locations].find(item=>
       item.label.toLocaleLowerCase()===query ||
       item.name.toLocaleLowerCase()===query ||
       item.zone.toLocaleLowerCase()===query ||
-      item.city.toLocaleLowerCase()===query
+      item.city.toLocaleLowerCase()===query ||
+      item.city.toLocaleLowerCase().startsWith(query+",")
     );
-    if(item)choose(item);
+    if(!item && query.length>=2){
+      await searchCities(search.value.trim());
+      item=cityResults.find(item=>
+        item.label.toLocaleLowerCase()===query ||
+        item.city.toLocaleLowerCase()===query ||
+        item.city.toLocaleLowerCase().startsWith(query+",")
+      ) || cityResults[0];
+    }
+    if(item){
+      choose(item);
+      hint.textContent="Showing local time for "+item.city+".";
+    }
   });
 
   render();
