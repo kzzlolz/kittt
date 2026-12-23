@@ -145,56 +145,6 @@ body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-with
  body:not(.is-open) .links-panel{transform:none}
 }
 
-/* Desktop pull-out drawers: the profile covers each tray, leaving only its edge tab visible. */
-@media(min-width:781px){
-  .side-panel{z-index:0;top:50%;max-height:min(76vh,720px);overflow:visible;opacity:1}
-  .links-panel{
-    left:auto;right:calc(50% + 155px);top:calc(50% + 22px);
-    width:640px;min-height:126px;padding:30px 34px 30px 48px;
-    border-radius:18px 0 0 18px;
-    transform:translateX(310px) translateY(-50%);
-    transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
-  }
-  .links-panel:hover,.links-panel:focus-within{
-    transform:translateX(0) translateY(-50%);
-  }
-  .world-clock-panel{
-    left:calc(50% + 155px);right:auto;top:50%;
-    width:520px;padding:32px 48px 32px 32px;
-    border-radius:0 18px 18px 0;
-    transform:translateX(-230px) translateY(-50%);
-    transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
-  }
-  .world-clock-panel:hover,.world-clock-panel:focus-within{
-    transform:translateX(0) translateY(-50%);
-  }
-  .panel-peek{
-    position:absolute;top:50%;width:28px;
-    transform:translateY(-50%);
-    writing-mode:vertical-rl;text-orientation:mixed;
-    color:#c9edff;font:10px var(--mono);letter-spacing:1.5px;
-    pointer-events:none;text-align:center;white-space:nowrap;
-  }
-  .links-panel .panel-peek{left:8px;right:auto}
-  .world-clock-panel .panel-peek{right:8px;left:auto;transform:translateY(-50%) rotate(180deg)}
-  .links-panel .socials{
-    display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;
-    gap:12px;width:max-content;max-width:none;margin:0;
-  }
-  .links-panel .social{flex:0 0 46px}
-  .side-panel h2{display:none}
-  body:not(.is-open) .links-panel{visibility:hidden;opacity:0;transform:translateX(310px) translateY(-50%)}
-  body.is-open .links-panel{visibility:visible;opacity:1;transform:translateX(310px) translateY(-50%)}
-  body.is-open .links-panel:hover,body.is-open .links-panel:focus-within{transform:translateX(0) translateY(-50%)}
-  body.is-open .world-clock-panel{transform:translateX(-230px) translateY(-50%)}
-  body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-within{transform:translateX(0) translateY(-50%)}
-}
-@media(max-width:780px){
-  .side-panel h2{display:none}
-  .links-panel .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;margin:0}
-  .links-panel{padding:25px}
-}
-
 </style>
 </head>
 <body>
@@ -204,7 +154,7 @@ body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-with
   </div>
 </section>
 <div class="page-layout">
-<aside class="side-panel links-panel" id="links-panel" aria-label="Links"><span class="panel-peek" aria-hidden="true">LINKS</span>  <nav class="socials" aria-label="Social links">
+<aside class="side-panel links-panel" id="links-panel" aria-label="Links"><span class="panel-peek" aria-hidden="true">LINKS</span><h2>Links</h2>  <nav class="socials" aria-label="Social links">
     <a class="social" data-label="Roblox" aria-label="Roblox" href="https://www.roblox.com/users/3995400998/profile" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.2 22 5.1l-2.9 16.7L2.3 19 5.2 2.2Zm5.1 6.1-1 5.5 5.5 1 1-5.5-5.5-1Z"/></svg></a>
     <a class="social" data-label="Twitch" aria-label="Twitch" href="https://www.twitch.tv/1kittykats1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h18v13l-5 5h-4l-3 3H7v-3H2V6l2-4Zm1 2L4 7v11h5v3l3-3h5l3-3V4H5Zm5 3h2v6h-2V7Zm5 0h2v6h-2V7Z"/></svg></a>
     <a class="social" data-label="Discord" aria-label="Discord" href="https://discord.com/users/1209411379178635345" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.8 13.3 1.2 17.2a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.1-12ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
@@ -245,7 +195,7 @@ body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-with
   <footer class="footer">© 2026 Kzz <span class="footer-star" aria-hidden="true">✦</span> All Rights Reserved</footer>
 </main>
 <aside class="world-clock-panel side-panel" id="clock-panel" aria-label="World clock"><span class="panel-peek" aria-hidden="true">WORLD CLOCK</span>
-
+  <h2>World Clock</h2>
   <div class="clock-grid">
     <section class="clock-card">
       <div class="clock-country"><span class="clock-flag" id="my-flag">🇸🇬</span><span id="my-name">Singapore</span></div>
