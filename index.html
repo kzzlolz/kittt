@@ -131,7 +131,19 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
 @keyframes mobilePageIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:420px){.clock-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.side-panel,.mobile-page-nav,.page-layout.mobile-mode .profile.is-active,.page-layout.mobile-mode .side-panel.is-active{transition:none!important;animation:none!important}}
-\n</style>
+\n
+/* Keep both side panels tucked away until the profile is opened. */
+body:not(.is-open) .links-panel{visibility:hidden;opacity:0;transform:translate(calc(-100% + 42px),-50%)}
+body.is-open .links-panel{visibility:visible;opacity:.92;transform:translate(calc(-100% + 42px),-50%)}
+body.is-open .links-panel:hover,body.is-open .links-panel:focus-within{transform:translate(0,-50%)}
+body.is-open .world-clock-panel{transform:translate(calc(100% - 42px),-50%)}
+body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-within{transform:translate(0,-50%)}
+@media(max-width:780px){
+ body.is-open .links-panel,body.is-open .world-clock-panel{transform:none}
+ body:not(.is-open) .links-panel{transform:none}
+}
+
+</style>
 </head>
 <body>
 <section class="intro" id="intro" aria-label="Welcome">
