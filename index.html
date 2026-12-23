@@ -99,10 +99,10 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
 .profile{position:relative;z-index:2;width:100%;margin-inline:auto}
 .side-panel{position:fixed;z-index:0;top:50%;width:min(310px,calc(100vw - 40px));max-height:min(76vh,720px);overflow:auto;padding:24px;border:1px solid #a9e2ff66;border-radius:22px;background:radial-gradient(ellipse at 50% -10%,#a9e2ff2b,transparent 55%),linear-gradient(145deg,#28658bf2 0%,#174764f7 42%,#0b2234fa 100%);box-shadow:0 22px 70px #0009,inset 0 1px #fff3;backdrop-filter:blur(18px);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .45s ease;opacity:.92}
 .side-panel h2{margin:0 0 16px;color:#c9edff;font:600 27px/1.1 "Cormorant Garamond",serif}
-.links-panel{left:0;transform:translate(calc(-100% + 42px),-50%);border-radius:0 22px 22px 0;padding-left:58px}
-.world-clock-panel{right:0;left:auto;transform:translate(calc(100% - 42px),-50%);width:min(310px,calc(100vw - 40px));padding:24px 58px 24px 24px;border-radius:22px 0 0 22px}
-.links-panel:hover,.links-panel:focus-within{transform:translate(0,-50%);opacity:1}
-.world-clock-panel:hover,.world-clock-panel:focus-within{transform:translate(0,-50%);opacity:1}
+.links-panel{left:auto;right:calc(50% + 160px);transform:translateY(-50%);border-radius:22px 0 0 22px;padding-left:24px;padding-right:58px}
+.world-clock-panel{right:auto;left:calc(50% + 160px);transform:translateY(-50%);width:min(310px,calc(100vw - 40px));padding:24px 24px 24px 58px;border-radius:0 22px 22px 0}
+.links-panel:hover,.links-panel:focus-within{transform:translate(-12px,-50%);opacity:1}
+.world-clock-panel:hover,.world-clock-panel:focus-within{transform:translate(12px,-50%);opacity:1}
 .panel-peek{position:absolute;top:50%;width:28px;transform:translateY(-50%);color:#c9edff;font:10px var(--mono);letter-spacing:1px;writing-mode:vertical-rl;pointer-events:none}
 .links-panel .panel-peek{right:10px}
 .world-clock-panel .panel-peek{left:10px;transform:translateY(-50%) rotate(180deg)}
@@ -133,11 +133,11 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
 @media(prefers-reduced-motion:reduce){.side-panel,.mobile-page-nav,.page-layout.mobile-mode .profile.is-active,.page-layout.mobile-mode .side-panel.is-active{transition:none!important;animation:none!important}}
 \n
 /* Keep both side panels tucked away until the profile is opened. */
-body:not(.is-open) .links-panel{visibility:hidden;opacity:0;transform:translate(calc(-100% + 42px),-50%)}
-body.is-open .links-panel{visibility:visible;opacity:.92;transform:translate(calc(-100% + 42px),-50%)}
-body.is-open .links-panel:hover,body.is-open .links-panel:focus-within{transform:translate(0,-50%)}
-body.is-open .world-clock-panel{transform:translate(calc(100% - 42px),-50%)}
-body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-within{transform:translate(0,-50%)}
+body:not(.is-open) .links-panel{visibility:hidden;opacity:0;transform:translateY(-50%)}
+body.is-open .links-panel{visibility:visible;opacity:.92;transform:translateY(-50%)}
+body.is-open .links-panel:hover,body.is-open .links-panel:focus-within{transform:translate(-12px,-50%)}
+body.is-open .world-clock-panel{transform:translateY(-50%)}
+body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-within{transform:translate(12px,-50%)}
 @media(max-width:780px){
  body.is-open .links-panel,body.is-open .world-clock-panel{transform:none}
  body:not(.is-open) .links-panel{transform:none}
