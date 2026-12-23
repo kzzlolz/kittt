@@ -140,7 +140,15 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
   </div>
 </section>
 <div class="page-layout">
-<main class="profile">
+<aside class="side-panel links-panel" id="links-panel" aria-label="Links"><span class="panel-peek" aria-hidden="true">LINKS</span><h2>Little Links</h2><nav class="links-list" aria-label="My links">
+<a href="https://www.roblox.com/users/3995400998/profile" target="_blank" rel="noopener noreferrer"><span>Roblox</span><span>↗</span></a>
+<a href="https://www.twitch.tv/1kittykats1" target="_blank" rel="noopener noreferrer"><span>Twitch</span><span>↗</span></a>
+<a href="https://discord.com/users/1209411379178635345" target="_blank" rel="noopener noreferrer"><span>Discord</span><span>↗</span></a>
+<a href="https://profile.playstation.com/Kzz_lolz" target="_blank" rel="noopener noreferrer"><span>PlayStation</span><span>↗</span></a>
+<a href="https://open.spotify.com/user/315jqfwhxu7is2i27z2ortr7r57q" target="_blank" rel="noopener noreferrer"><span>Spotify</span><span>↗</span></a>
+<a href="https://steamcommunity.com/id/1kittykats1/" target="_blank" rel="noopener noreferrer"><span>Steam</span><span>↗</span></a>
+</nav></aside>
+<main class="profile is-active" id="profile-panel">
   <div class="avatar-wrap">
     <img class="avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzz's profile picture">
     <img class="avatar-decoration" src="https://cdn.discordapp.com/avatar-decoration-presets/a_df8719f4731b22df0d79589fe631507e.png?passthrough=false&size=512" alt="" aria-hidden="true">
@@ -201,6 +209,7 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
   <span class="clock-date" id="location-hint" aria-live="polite">Search cities worldwide.</span>
 </aside>
 </div>
+<nav class="mobile-page-nav" aria-label="Profile pages"><button type="button" id="page-prev" aria-label="Previous page">‹</button><span class="mobile-page-label" id="page-label" aria-live="polite">Profile · 1 / 3</span><button type="button" id="page-next" aria-label="Next page">›</button></nav>
 <script>
 /* Keep Spotify playing in a tiny background embed and mirror its state in our custom bar. */
 let spotifyController = null;
@@ -512,48 +521,3 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 })();
 
 </script>
-<script>\n
-/* Mobile uses a three-page carousel; desktop uses retractable hover panels. */
-(() => {
- const layout=document.querySelector(".page-layout");
- const panels=[
-  document.getElementById("profile-panel"),
-  document.getElementById("links-panel"),
-  document.getElementById("clock-panel")
- ];
- const names=["Profile","Links","World Clock"];
- const prev=document.getElementById("page-prev");
- const next=document.getElementById("page-next");
- const label=document.getElementById("page-label");
- let active=0,startX=0,startY=0;
- const mobile=()=>window.matchMedia("(max-width: 780px)").matches;
- function show(index){
-  active=(index+panels.length)%panels.length;
-  panels.forEach((panel,i)=>panel.classList.toggle("is-active",i===active));
-  label.textContent=names[active]+" · "+(active+1)+" / 3";
-  prev.disabled=active===0;
-  next.disabled=active===panels.length-1;
- }
- function syncMode(){
-  const isMobile=mobile();
-  layout.classList.toggle("mobile-mode",isMobile);
-  document.querySelector(".mobile-page-nav").hidden=!isMobile;
-  if(isMobile)show(0);
-  else panels.forEach(panel=>panel.classList.remove("is-active"));
- }
- prev.addEventListener("click",()=>show(active-1));
- next.addEventListener("click",()=>show(active+1));
- layout.addEventListener("touchstart",event=>{
-  if(!mobile())return;
-  const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY;
- },{passive:true});
- layout.addEventListener("touchend",event=>{
-  if(!mobile())return;
-  const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)show(active+(dx<0?1:-1));
- },{passive:true});
- window.addEventListener("resize",syncMode);
- syncMode();
-})();
-\n</script>\n</body>
-</html>
