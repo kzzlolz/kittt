@@ -829,19 +829,35 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 
 </script><script>
 (()=>{document.querySelectorAll('[data-scroll]').forEach(control=>control.addEventListener('click',()=>{document.getElementById(control.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});}));})();
-/* Reveal each page as it scrolls into view. */
+/* Scroll-linked section reveal: enter from below, leave upward. */
 (()=>{
-  const sections=document.querySelectorAll(".site-view");
-  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const sections=[...document.querySelectorAll(".site-view")];
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){
     sections.forEach(section=>section.classList.add("is-visible"));
     return;
   }
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      entry.target.classList.toggle("is-visible",entry.isIntersecting);
+  let ticking=false;
+  const clamp=value=>Math.max(0,Math.min(1,value));
+  function update(){
+    const height=window.innerHeight||document.documentElement.clientHeight;
+    sections.forEach(section=>{
+      const rect=section.getBoundingClientRect();
+      const enter=clamp((height*.88-rect.top)/(height*.34));
+      const leave=clamp((rect.bottom-height*.12)/(height*.34));
+      const progress=Math.min(enter,leave);
+      section.style.opacity=String(progress);
+      section.style.transform="translate3d(0,"+((1-progress)*34)+"px,0)";
+      section.classList.toggle("is-visible",progress>.02);
     });
-  },{threshold:0.08,rootMargin:"-12% 0px -12% 0px"});
-  sections.forEach(section=>observer.observe(section));
+    ticking=false;
+  }
+  function requestUpdate(){
+    if(!ticking){requestAnimationFrame(update);ticking=true;}
+  }
+  window.addEventListener("scroll",requestUpdate,{passive:true});
+  window.addEventListener("resize",requestUpdate,{passive:true});
+  update();
 })();
 </script>
 
@@ -901,6 +917,20 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 .site-footer span{color:#f2a6b8;font-size:11px}
 </style>
 
+
+<style id="scroll-linked-section-motion">
+/* Each section rises into view and fades away upward as it passes. */
+.site-view{
+  opacity:0;
+  transform:translate3d(0,34px,0);
+  transition:opacity .12s linear,transform .12s linear!important;
+  will-change:opacity,transform;
+}
+.site-view.is-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .site-view{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
+}
+</style>
 </body>
 </html>
 
