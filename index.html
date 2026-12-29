@@ -189,6 +189,34 @@ body .mobile-page-nav{display:none!important}
 #site-profile.site-view{display:block!important;visibility:visible!important;opacity:1!important}
 #site-profile .profile{display:flex!important;visibility:visible!important}
 </style>
+<style>
+/* Keep the profile card full-sized; the side panels float independently. */
+#site-profile .page-layout{
+  display:block!important;
+  position:relative;
+  width:min(100%,460px)!important;
+  max-width:460px;
+  min-height:0;
+  margin:0 auto;
+}
+#site-profile .profile{
+  display:flex!important;
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:460px;
+  min-width:0;
+  margin:70px auto 0!important;
+  flex:0 0 auto;
+}
+#site-profile .links-panel,
+#site-profile .world-clock-panel{
+  position:fixed;
+}
+@media(max-width:780px){
+  #site-profile .page-layout{width:min(100%,460px)!important}
+  #site-profile .profile{margin:55px auto 0!important}
+}
+</style>
 <script>
 /* Remove legacy hash routes so the site keeps a clean URL while scrolling. */
 if (window.location.hash) {
