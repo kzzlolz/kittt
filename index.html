@@ -208,9 +208,18 @@ body .mobile-page-nav{display:none!important}
   margin:70px auto 0!important;
   flex:0 0 auto;
 }
-#site-profile .links-panel,
+/* Side panels belong to the Profile section, so they scroll with it
+   instead of staying pinned to the browser window. */
+#site-profile{position:relative}
+#site-profile .links-panel{
+  position:absolute!important;
+  top:50%;
+  left:calc(50% - 230px);
+}
 #site-profile .world-clock-panel{
-  position:fixed;
+  position:absolute!important;
+  top:50%;
+  right:calc(50% - 230px);
 }
 @media(max-width:780px){
   #site-profile .page-layout{width:min(100%,460px)!important}
