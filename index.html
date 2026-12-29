@@ -144,14 +144,35 @@ body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-with
 }
 
 </style>
-</head>
+<style>
+.site-nav{position:fixed;z-index:8;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:6px;border:1px solid #a9e2ff66;border-radius:20px;background:#0b2234ef;backdrop-filter:blur(16px)}
+.site-nav button,.site-card button{border:0;background:transparent;color:#c9edff;padding:10px 13px;border-radius:13px;font:12px var(--sans);cursor:pointer;white-space:nowrap}
+.site-nav button[aria-current="page"],.site-nav button:hover{background:#9bdcff33;color:white}
+.site-view{display:none;width:min(100%,700px);position:relative;z-index:2;margin:70px auto 20px}
+body.is-open .site-view.active{display:block}
+body.is-open:not([data-page="profile"]) .page-layout,body.is-open:not([data-page="profile"]) .side-panel,body.is-open:not([data-page="profile"]) .mobile-page-nav{display:none!important}
+.site-card{padding:30px;border:1px solid #a9e2ff66;border-radius:26px;background:linear-gradient(145deg,#28658bef,#174764f5,#0b2234f7);box-shadow:0 28px 90px #0009;text-align:center}
+.site-card h1{animation:none;transform:none}
+.site-card h2{font-family:var(--serif);color:#c9edff}
+.site-card p{line-height:1.7;color:#c5e6f5}
+.site-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.site-grid article{padding:20px;border:1px solid #9bdcff55;border-radius:17px;background:#07152155}
+.site-grid button{background:#9bdcff22;border:1px solid #9bdcff55}
+@media(max-width:780px){.site-nav{width:calc(100% - 20px);justify-content:center;gap:0}.site-nav button{padding:9px 7px;font-size:11px}.site-view{margin-top:65px}.site-card{padding:23px 15px}}
+</style></head>
 <body>
 <section class="intro" id="intro" aria-label="Welcome">
   <div class="intro-inner">
     <span class="open-text" id="open-profile" role="button" tabindex="0">OPEN</span>
   </div>
 </section>
-<div class="page-layout">
+<nav class="site-nav" id="site-nav" aria-label="Main navigation" hidden>
+<button data-page="home" aria-current="page">Home</button><button data-page="profile">Profile</button><button data-page="projects">Projects</button><button data-page="links">Links</button><button data-page="guestbook">Guestbook</button>
+</nav>
+<section class="site-view active" id="site-home"><div class="site-card"><h1>kzzlolz.love</h1><p>hey, you're here! ♡</p><p>Pick a place and have a look around.</p><div class="site-grid"><article><h2>Profile</h2><p>Me, music and the time around the world.</p><button data-page="profile">Open profile →</button></article><article><h2>Projects</h2><p>Things I've been making.</p><button data-page="projects">Explore →</button></article><article><h2>Links</h2><p>Find me elsewhere.</p><button data-page="links">Open links →</button></article><article><h2>Guestbook</h2><p>Say hi!</p><button data-page="guestbook">Visit →</button></article></div></div></section>
+<section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
+<section class="site-view" id="site-links"><div class="site-card"><h1>Links</h1><p>Find me around the internet.</p><div class="site-grid" id="site-links-list"></div></div></section>
+<section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section><div class="page-layout">
 <aside class="side-panel links-panel" id="links-panel" aria-label="Links"><h2>Links</h2><nav class="links-list" aria-label="My links">
 <a href="https://www.roblox.com/users/3995400998/profile" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.2 22 5.1l-2.9 16.7L2.3 19 5.2 2.2Zm5.1 6.1-1 5.5 5.5 1 1-5.5-5.5-1Z"/></svg><span>Roblox</span></a>
 <a href="https://www.twitch.tv/1kittykats1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h18v13l-5 5h-4l-3 3H7v-3H2V6l2-4Zm1 2L4 7v11h5v3l3-3h5l3-3V4H5Zm5 3h2v6h-2V7Zm5 0h2v6h-2V7Z"/></svg><span>Twitch</span></a>
