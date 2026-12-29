@@ -910,33 +910,16 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 <style id="nav-scroll-behavior">
 #site-nav{
  position:fixed!important;top:18px!important;left:50%!important;z-index:100!important;
- opacity:1;transform:translate(-50%,0);
- transition:opacity .35s ease,transform .35s ease,visibility .35s ease!important;
- visibility:visible;pointer-events:auto
+ opacity:1!important;transform:translate(-50%,0)!important;
+ visibility:visible!important;pointer-events:auto!important;
 }
-#site-nav.nav-hidden{
- opacity:0;transform:translate(-50%,-16px);visibility:hidden;pointer-events:none
-}
-@media(prefers-reduced-motion:reduce){
- #site-nav{transition:none!important}
-}
+#site-nav.nav-hidden{opacity:1!important;transform:translate(-50%,0)!important;visibility:visible!important;pointer-events:auto!important}
 </style>
 <script id="nav-scroll-behavior-script">
+/* Keep the shared navigation visible at the top while scrolling through every section. */
 (()=>{
  const nav=document.getElementById("site-nav");
  if(!nav)return;
- let previous=window.scrollY;
- let ticking=false;
- function update(){
-  const current=window.scrollY;
-  const delta=current-previous;
-  if(current<70){nav.classList.remove("nav-hidden")}
-  else if(delta>4){nav.classList.add("nav-hidden")}
-  else if(delta< -4){nav.classList.remove("nav-hidden")}
-  previous=current;ticking=false;
- }
- window.addEventListener("scroll",()=>{
-  if(!ticking){window.requestAnimationFrame(update);ticking=true}
- },{passive:true});
+ nav.classList.remove("nav-hidden");
 })();
 </script>
