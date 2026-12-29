@@ -937,6 +937,71 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 <style id="nav-scroll-behavior">
 #site-nav{
  position:fixed!important;top:18px!important;left:50%!important;z-index:100!important;
+ opacity:1!important;transform:translate3d(-50%,0,0)!important;
+ visibility:visible!important;pointer-events:auto!important;
+ transition:none!important;will-change:transform,opacity;
+}
+</style>
+<script id="nav-scroll-behavior-script">
+/* Tie the navigation's upward exit and downward return directly to scroll movement. */
+(()=>{
+ const nav=document.getElementById("site-nav");
+ if(!nav)return;
+ let previousY=window.scrollY;
+ let hiddenDistance=0;
+ let ticking=false;
+ const travel=92;
+ const clamp=value=>Math.max(0,Math.min(1,value));
+ const update=()=>{
+  const currentY=Math.max(0,window.scrollY);
+  const delta=currentY-previousY;
+  if(currentY<24) hiddenDistance=0;
+  else hiddenDistance=clamp((hiddenDistance+delta/travel))*travel;
+  const progress=hiddenDistance/travel;
+  nav.style.transform="translate3d(-50%,"+(-progress*145)+"%,0)";
+  nav.style.opacity=String(1-progress);
+  nav.style.visibility=progress>=.995?"hidden":"visible";
+  nav.style.pointerEvents=progress>=.995?"none":"auto";
+  previousY=currentY;
+  ticking=false;
+ };
+ window.addEventListener("scroll",()=>{
+  if(!ticking){requestAnimationFrame(update);ticking=true;}
+ },{passive:true});
+ update();
+})();
+</script>
+
+
+<style id="site-wide-footer-style">
+.site-footer{
+ width:min(100%,1120px);box-sizing:border-box;margin:0 auto 28px;padding:24px 12px 8px;
+ border-top:1px solid #f2a6b826;display:flex;justify-content:center;align-items:center;gap:9px;
+ color:#c6aab2;font:500 10px/1.5 var(--mono);letter-spacing:.09em;text-align:center
+}
+.site-footer span{color:#f2a6b8;font-size:11px}
+</style>
+
+
+<style id="scroll-linked-section-motion">
+/* Each section rises into view and fades away upward as it passes. */
+.site-view{
+  opacity:0;
+  transform:translate3d(0,34px,0);
+  transition:opacity .12s linear,transform .12s linear!important;
+  will-change:opacity,transform;
+}
+.site-view.is-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .site-view{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
+}
+</style>
+</body>
+</html>
+
+<style id="nav-scroll-behavior">
+#site-nav{
+ position:fixed!important;top:18px!important;left:50%!important;z-index:100!important;
  opacity:1!important;transform:translate(-50%,0)!important;
  visibility:visible!important;pointer-events:auto!important;
  transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s ease,visibility .35s ease!important;
