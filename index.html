@@ -184,6 +184,11 @@ body .mobile-page-nav{display:none!important}
 .site-view.active{display:block}
 @media(max-width:780px){.site-nav{top:8px}.site-nav a{padding:9px 8px;font-size:11px}.site-view{margin-top:65px}.profile{margin-top:55px}}
 </style><script>(()=>{const word="kzzlolz";if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.title=word;return;}let n=0,back=false;function tick(){document.title=word.slice(0,n)+(n<word.length?"|":"");if(!back){if(n<word.length){n++;setTimeout(tick,180);}else{back=true;setTimeout(tick,2200);}}else if(n>0){n--;setTimeout(tick,100);}else{back=false;setTimeout(tick,500);}}tick();})();</script>
+<style>
+/* The profile is part of the scrolling page, not a hidden route. */
+#site-profile.site-view{display:block!important;visibility:visible!important;opacity:1!important}
+#site-profile .profile{display:flex!important;visibility:visible!important}
+</style>
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
