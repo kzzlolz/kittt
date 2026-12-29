@@ -909,14 +909,31 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
  position:fixed!important;top:18px!important;left:50%!important;z-index:100!important;
  opacity:1!important;transform:translate(-50%,0)!important;
  visibility:visible!important;pointer-events:auto!important;
+ transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s ease,visibility .35s ease!important;
 }
-#site-nav.nav-hidden{opacity:1!important;transform:translate(-50%,0)!important;visibility:visible!important;pointer-events:auto!important}
+#site-nav.nav-hidden{
+ opacity:0!important;transform:translate(-50%,-150%)!important;
+ visibility:hidden!important;pointer-events:none!important;
+}
 </style>
 <script id="nav-scroll-behavior-script">
-/* Keep the shared navigation visible at the top while scrolling through every section. */
+/* Hide the navigation while scrolling down; bring it back when scrolling up. */
 (()=>{
  const nav=document.getElementById("site-nav");
  if(!nav)return;
+ let previousY=window.scrollY;
+ let ticking=false;
+ const update=()=>{
+  const currentY=window.scrollY;
+  const delta=currentY-previousY;
+  if(currentY<40) nav.classList.remove("nav-hidden");
+  else if(Math.abs(delta)>5) nav.classList.toggle("nav-hidden",delta>0);
+  previousY=currentY;
+  ticking=false;
+ };
+ window.addEventListener("scroll",()=>{
+  if(!ticking){window.requestAnimationFrame(update);ticking=true;}
+ },{passive:true});
  nav.classList.remove("nav-hidden");
 })();
 </script>
