@@ -506,7 +506,27 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 </aside>
 </div></section>
 
-<section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
+<section class="site-view" id="site-projects">
+  <div class="site-card projects-showcase">
+    <div class="projects-heading"><p class="eyebrow">A FEW THINGS I'VE MADE</p><h1>Projects</h1><p>Little ideas that turned into something.</p></div>
+    <div class="project-display" aria-live="polite">
+      <div class="project-art-wrap">
+        <img class="project-art" id="project-art" src="https://opengraph.githubassets.com/1/kzzlolz/kira-bot" alt="Kira Bot project preview">
+      </div>
+      <div class="project-copy">
+        <span class="project-index" id="project-index">01 / 03</span>
+        <h2 id="project-name">Kira Bot</h2>
+        <p id="project-description">A Discord bot I'm building and shaping along the way.</p>
+        <a class="project-link" id="project-link" href="https://github.com/kzzlolz/kira-bot" target="_blank" rel="noopener noreferrer">View project ↗</a>
+      </div>
+    </div>
+    <div class="project-switcher" aria-label="Choose a project">
+      <button class="project-choice active" type="button" data-project="0" aria-pressed="true"><span>01</span>Kira Bot</button>
+      <button class="project-choice" type="button" data-project="1" aria-pressed="false"><span>02</span>Dreamy Cascade</button>
+      <button class="project-choice" type="button" data-project="2" aria-pressed="false"><span>03</span>More soon</button>
+    </div>
+  </div>
+</section>
 
 <section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section>
 <nav class="mobile-page-nav" aria-label="Profile pages"><button type="button" id="page-prev" aria-label="Previous page">‹</button><span class="mobile-page-label" id="page-label" aria-live="polite">Profile · 1 / 3</span><button type="button" id="page-next" aria-label="Next page">›</button></nav>
@@ -826,5 +846,52 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   sections.forEach(section=>observer.observe(section));
 })();
 </script>
+
+<style id="projects-showcase-style">
+#site-projects .projects-showcase{padding:clamp(24px,5vw,54px)!important;overflow:hidden}
+#site-projects .projects-heading{margin-bottom:30px}
+#site-projects .projects-heading .eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--accent);margin:0 0 12px}
+#site-projects .projects-heading h1{margin:0 0 8px}
+#site-projects .projects-heading>p:last-child{margin:0;color:var(--muted)}
+#site-projects .project-display{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:clamp(22px,4vw,42px);align-items:center}
+#site-projects .project-art-wrap{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#472333,#21111a);display:grid;place-items:center}
+#site-projects .project-art{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .18s ease}
+#site-projects .project-copy{padding:8px 0}
+#site-projects .project-index{font:10px var(--mono);letter-spacing:.12em;color:var(--accent)}
+#site-projects .project-copy h2{font-size:clamp(27px,4vw,38px);margin:12px 0;color:var(--text)}
+#site-projects .project-copy p{color:var(--muted);line-height:1.8}
+#site-projects .project-link{display:inline-block;margin-top:12px;color:var(--accent2);text-decoration:none;font:11px var(--mono)}
+#site-projects .project-switcher{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+#site-projects .project-choice{display:flex;align-items:center;gap:10px;padding:11px 14px!important;border:1px solid transparent!important;border-radius:999px!important;background:transparent!important;color:var(--muted)!important;font:11px var(--mono)!important;cursor:pointer;transition:.2s}
+#site-projects .project-choice span{color:var(--accent);font-size:9px}
+#site-projects .project-choice:hover,#site-projects .project-choice.active{border-color:var(--line)!important;background:#f2a6b812!important;color:var(--text)!important}
+@media(max-width:650px){#site-projects .project-display{grid-template-columns:1fr;gap:18px}#site-projects .project-art-wrap{aspect-ratio:16/9}#site-projects .project-copy{padding:0}}
+@media(prefers-reduced-motion:reduce){#site-projects .project-art{transition:none}}
+</style>
+<script>
+(()=>{
+ const projects=[
+  {name:"Kira Bot",description:"A Discord bot I'm building and shaping along the way.",image:"https://opengraph.githubassets.com/1/kzzlolz/kira-bot",alt:"Kira Bot GitHub project preview",url:"https://github.com/kzzlolz/kira-bot"},
+  {name:"Dreamy Cascade",description:"A dreamy little community project with its own world and atmosphere.",image:"https://opengraph.githubassets.com/1/kzzlolz/dreamy-cascade",alt:"Dreamy Cascade GitHub project preview",url:"https://github.com/kzzlolz/dreamy-cascade"},
+  {name:"More soon",description:"There's more taking shape. I'll add it here when it's ready.",image:"",alt:"More projects coming soon",url:""}
+ ];
+ const art=document.getElementById("project-art"),name=document.getElementById("project-name"),desc=document.getElementById("project-description"),index=document.getElementById("project-index"),link=document.getElementById("project-link"),choices=[...document.querySelectorAll(".project-choice")];
+ if(!art||!name||!desc||!index||!link)return;
+ function selectProject(n){
+  const p=projects[n];if(!p)return;
+  art.style.opacity="0";
+  window.setTimeout(()=>{
+   if(p.image){art.src=p.image;art.style.display="block";art.alt=p.alt}
+   else{art.removeAttribute("src");art.style.display="none";art.alt=p.alt}
+   name.textContent=p.name;desc.textContent=p.description;index.textContent=String(n+1).padStart(2,"0")+" / 03";
+   link.href=p.url||"#";link.style.display=p.url?"inline-block":"none";
+   art.style.opacity="1";
+  },120);
+  choices.forEach((b,i)=>{const active=i===n;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+ }
+ choices.forEach(b=>b.addEventListener("click",()=>selectProject(Number(b.dataset.project))));
+})();
+</script>
+
 </body>
 </html>
