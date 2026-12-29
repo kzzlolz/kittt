@@ -171,11 +171,11 @@ body:not([data-page=profile]) .page-layout,body:not([data-page=profile]) .side-p
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<a href="#home" data-page="home" aria-current="page">Home</a><a href="#profile" data-page="profile">Profile</a><a href="#projects" data-page="projects">Projects</a><a href="#links" data-page="links">Links</a><a href="#guestbook" data-page="guestbook">Guestbook</a>
+<a href="#home" data-page="home" aria-current="page">Home</a><a href="#profile" data-page="profile">Profile</a><a href="#projects" data-page="projects">Projects</a><a href="#guestbook" data-page="guestbook">Guestbook</a>
 </nav>
 <section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">SINGAPORE · ONLINE SOMEWHERE</p><h1>hey, i'm<br><span>kzzlolz.</span></h1><p>Making things, collecting little moments, and figuring it out along the way.</p><a class="hero-link" href="#profile" data-page="profile">more about me ↗</a></div><img class="home-avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzzlolz profile picture"><span class="scroll-note">explore ↓</span></div></section>
 <section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
-<section class="site-view" id="site-links"><div class="site-card"><h1>Links</h1><p>Find me around the internet.</p><div class="site-grid" id="site-links-list"></div></div></section>
+
 <section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section><div class="page-layout">
 <aside class="side-panel links-panel" id="links-panel" aria-label="Links"><h2>Links</h2><nav class="links-list" aria-label="My links">
 <a href="https://www.roblox.com/users/3995400998/profile" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.2 22 5.1l-2.9 16.7L2.3 19 5.2 2.2Zm5.1 6.1-1 5.5 5.5 1 1-5.5-5.5-1Z"/></svg><span>Roblox</span></a>
@@ -538,7 +538,7 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 </script><script>
 (()=>{
 const nav=document.getElementById('site-nav');
-const pages=['home','profile','projects','links','guestbook'];
+const pages=['home','profile','projects','guestbook'];
 function route(){
  const page=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  document.body.dataset.page=page;
@@ -547,8 +547,7 @@ function route(){
  if(page==='profile'){const layout=document.querySelector('.page-layout');layout.classList.add('mobile-mode');document.querySelectorAll('.page-layout .profile,.page-layout .side-panel').forEach(el=>el.classList.remove('is-active'));document.getElementById('profile-panel').classList.add('is-active');document.getElementById('page-label').textContent='Profile · 1 / 3';}
  window.scrollTo(0,0);
 }
-const links=document.getElementById('site-links-list');
-document.querySelectorAll('.links-list a').forEach(a=>{const item=document.createElement('article');const copy=a.cloneNode(true);copy.style.cssText='display:flex;align-items:center;gap:10px;color:#eaf8ff;text-decoration:none';item.append(copy);links.append(item)});
+
 window.addEventListener('hashchange',route);
 route();
 })();
