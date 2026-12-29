@@ -157,7 +157,7 @@ body .mobile-page-nav{display:none!important}
 .site-nav button[aria-current="page"],.site-nav button:hover{background:#9bdcff33;color:white}
 .site-view{display:none;width:min(100%,700px);position:relative;z-index:2;margin:70px auto 20px}
 .site-view.active{display:block}
-body:not([data-page="profile"]) .page-layout,body:not([data-page="profile"]) .side-panel,body:not([data-page="profile"]) .mobile-page-nav{display:none!important}
+/* Profile content stays visible in the continuous scrolling layout. */
 .site-card{padding:30px;border:1px solid #a9e2ff66;border-radius:26px;background:linear-gradient(145deg,#28658bef,#174764f5,#0b2234f7);box-shadow:0 28px 90px #0009;text-align:center}
 .site-card h1{animation:none;transform:none}
 .site-card h2{font-family:var(--serif);color:#c9edff}
@@ -180,14 +180,14 @@ body:not([data-page="profile"]) .page-layout,body:not([data-page="profile"]) .si
 .site-grid article:hover{transform:translateY(-3px);border-color:#9bdcff}
 .site-grid a{display:inline-block;color:#bce8ff;margin-top:8px}
 .profile{margin-top:70px}
-body:not([data-page=profile]) .page-layout,body:not([data-page=profile]) .side-panel,body:not([data-page=profile]) .mobile-page-nav{display:none!important}
+/* Profile content stays visible in the continuous scrolling layout. */
 .site-view.active{display:block}
 @media(max-width:780px){.site-nav{top:8px}.site-nav a{padding:9px 8px;font-size:11px}.site-view{margin-top:65px}.profile{margin-top:55px}}
 </style><script>(()=>{const word="kzzlolz";if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.title=word;return;}let n=0,back=false;function tick(){document.title=word.slice(0,n)+(n<word.length?"|":"");if(!back){if(n<word.length){n++;setTimeout(tick,180);}else{back=true;setTimeout(tick,2200);}}else if(n>0){n--;setTimeout(tick,100);}else{back=false;setTimeout(tick,500);}}tick();})();</script>
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<button type="button" data-scroll="site-home" aria-current="page">Home</a><button type="button" data-scroll="site-profile">Profile</a><button type="button" data-scroll="site-projects">Projects</a><button type="button" data-scroll="site-guestbook">Guestbook</a>
+<button type="button" data-scroll="site-home" aria-current="page">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-projects">Projects</button><button type="button" data-scroll="site-guestbook">Guestbook</button>
 </nav>
 <section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">SINGAPORE · ONLINE SOMEWHERE</p><h1>hey, i'm<br><span>kzzlolz.</span></h1><p>Making things, collecting little moments, and figuring it out along the way.</p><button class="hero-link" type="button" data-scroll="site-profile">more about me ↗</button></div><img class="home-avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzzlolz profile picture"><span class="scroll-note">explore ↓</span></div></section>
 <section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
