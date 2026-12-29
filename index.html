@@ -139,6 +139,17 @@ html{min-height:100%;overflow-y:auto!important;overflow-x:hidden}
 body{display:block!important;min-height:100vh;min-height:100svh;overflow-y:auto!important;overflow-x:hidden!important}
 .site-view{min-height:calc(100vh - 120px);padding-bottom:70px;box-sizing:border-box}
 .home-hero{min-height:65vh}
+/* Continuous page: sections stack vertically; navigation scrolls without URL routes. */
+.site-view{display:block!important;min-height:70vh;margin:80px auto 70px;scroll-margin-top:90px}
+#site-home{min-height:85vh;display:flex!important;align-items:center}
+#site-profile{min-height:100vh}
+#site-projects,#site-guestbook{padding-top:40px}
+body .page-layout{display:grid!important}
+body .side-panel{display:block!important}
+body .mobile-page-nav{display:none!important}
+.site-nav button{border:0;background:transparent;color:#a9a8bd;padding:10px 15px;border-radius:12px;font:12px var(--sans);cursor:pointer;white-space:nowrap}
+.site-nav button:hover{background:#9bdcff33;color:white}
+.hero-link{border:0;background:none;cursor:pointer;font:inherit}
 </style>
 <style>
 .site-nav{position:fixed;z-index:8;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:6px;border:1px solid #a9e2ff66;border-radius:20px;background:#0b2234ef;backdrop-filter:blur(16px)}
@@ -176,12 +187,12 @@ body:not([data-page=profile]) .page-layout,body:not([data-page=profile]) .side-p
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<a href="#home" data-page="home" aria-current="page">Home</a><a href="#profile" data-page="profile">Profile</a><a href="#projects" data-page="projects">Projects</a><a href="#guestbook" data-page="guestbook">Guestbook</a>
+<button type="button" data-scroll="site-home" aria-current="page">Home</a><button type="button" data-scroll="site-profile">Profile</a><button type="button" data-scroll="site-projects">Projects</a><button type="button" data-scroll="site-guestbook">Guestbook</a>
 </nav>
-<section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">SINGAPORE · ONLINE SOMEWHERE</p><h1>hey, i'm<br><span>kzzlolz.</span></h1><p>Making things, collecting little moments, and figuring it out along the way.</p><a class="hero-link" href="#profile" data-page="profile">more about me ↗</a></div><img class="home-avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzzlolz profile picture"><span class="scroll-note">explore ↓</span></div></section>
+<section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">SINGAPORE · ONLINE SOMEWHERE</p><h1>hey, i'm<br><span>kzzlolz.</span></h1><p>Making things, collecting little moments, and figuring it out along the way.</p><button class="hero-link" type="button" data-scroll="site-profile">more about me ↗</button></div><img class="home-avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzzlolz profile picture"><span class="scroll-note">explore ↓</span></div></section>
 <section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
 
-<section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section><div class="page-layout">
+<section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section><section class="site-view" id="site-profile"><div class="page-layout">
 <aside class="side-panel links-panel" id="links-panel" aria-label="Links"><h2>Links</h2><nav class="links-list" aria-label="My links">
 <a href="https://www.roblox.com/users/3995400998/profile" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2.2 22 5.1l-2.9 16.7L2.3 19 5.2 2.2Zm5.1 6.1-1 5.5 5.5 1 1-5.5-5.5-1Z"/></svg><span>Roblox</span></a>
 <a href="https://www.twitch.tv/1kittykats1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h18v13l-5 5h-4l-3 3H7v-3H2V6l2-4Zm1 2L4 7v11h5v3l3-3h5l3-3V4H5Zm5 3h2v6h-2V7Zm5 0h2v6h-2V7Z"/></svg><span>Twitch</span></a>
@@ -242,7 +253,7 @@ body:not([data-page=profile]) .page-layout,body:not([data-page=profile]) .side-p
   <datalist id="location-list"></datalist>
   <span class="clock-date" id="location-hint" aria-live="polite">Search cities worldwide.</span>
 </aside>
-</div>
+</div></section>
 <nav class="mobile-page-nav" aria-label="Profile pages"><button type="button" id="page-prev" aria-label="Previous page">‹</button><span class="mobile-page-label" id="page-label" aria-live="polite">Profile · 1 / 3</span><button type="button" id="page-next" aria-label="Next page">›</button></nav>
 <script>
 /* Keep Spotify playing in a tiny background embed and mirror its state in our custom bar. */
@@ -541,21 +552,7 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 })();
 
 </script><script>
-(()=>{
-const nav=document.getElementById('site-nav');
-const pages=['home','profile','projects','guestbook'];
-function route(){
- const page=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
- document.body.dataset.page=page;
- document.querySelectorAll('.site-view').forEach(el=>el.classList.toggle('active',el.id==='site-'+page));
- nav.querySelectorAll('a').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(page==='profile'){const layout=document.querySelector('.page-layout');layout.classList.add('mobile-mode');document.querySelectorAll('.page-layout .profile,.page-layout .side-panel').forEach(el=>el.classList.remove('is-active'));document.getElementById('profile-panel').classList.add('is-active');document.getElementById('page-label').textContent='Profile · 1 / 3';}
- window.scrollTo(0,0);
-}
-
-window.addEventListener('hashchange',route);
-route();
-})();
+(()=>{document.querySelectorAll('[data-scroll]').forEach(control=>control.addEventListener('click',()=>{document.getElementById(control.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});}));})();
 </script>
 </body>
 </html>
