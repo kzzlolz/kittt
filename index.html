@@ -159,6 +159,23 @@ body.is-open:not([data-page="profile"]) .page-layout,body.is-open:not([data-page
 .site-grid article{padding:20px;border:1px solid #9bdcff55;border-radius:17px;background:#07152155}
 .site-grid button{background:#9bdcff22;border:1px solid #9bdcff55}
 @media(max-width:780px){.site-nav{width:calc(100% - 20px);justify-content:center;gap:0}.site-nav button{padding:9px 7px;font-size:11px}.site-view{margin-top:65px}.site-card{padding:23px 15px}}
+</style><style>
+.site-nav{display:flex;align-items:center;max-width:calc(100vw - 20px);overflow:auto;box-shadow:0 12px 35px #0007}
+.site-nav a{color:#c9edff;text-decoration:none;padding:10px 15px;border-radius:12px;font:12px var(--sans);white-space:nowrap}
+.site-nav a:hover,.site-nav a[aria-current=page]{background:#9bdcff33;color:white}
+.site-nav[hidden]{display:none!important}
+.site-view{width:min(100%,900px);margin:80px auto 30px}
+.site-card{padding:clamp(20px,5vw,45px);text-align:left;background:radial-gradient(ellipse at top,#397da555,transparent 65%),linear-gradient(145deg,#173f59,#0b2234)}
+.site-card h1{display:block;font-size:clamp(36px,7vw,64px);line-height:1.1}
+.site-card>p{max-width:520px}
+.site-grid{gap:14px}
+.site-grid article{transition:transform .2s,border-color .2s;padding:22px}
+.site-grid article:hover{transform:translateY(-3px);border-color:#9bdcff}
+.site-grid a{display:inline-block;color:#bce8ff;margin-top:8px}
+body.is-open .profile{margin-top:70px}
+body.is-open:not([data-page=profile]) .page-layout,body.is-open:not([data-page=profile]) .side-panel,body.is-open:not([data-page=profile]) .mobile-page-nav{display:none!important}
+body.is-open .site-view.active{display:block}
+@media(max-width:780px){.site-nav{top:8px}.site-nav a{padding:9px 8px;font-size:11px}.site-view{margin-top:65px}body.is-open .profile{margin-top:55px}}
 </style></head>
 <body>
 <section class="intro" id="intro" aria-label="Welcome">
@@ -166,10 +183,10 @@ body.is-open:not([data-page="profile"]) .page-layout,body.is-open:not([data-page
     <span class="open-text" id="open-profile" role="button" tabindex="0">OPEN</span>
   </div>
 </section>
-<nav class="site-nav" id="site-nav" aria-label="Main navigation" hidden>
-<button data-page="home" aria-current="page">Home</button><button data-page="profile">Profile</button><button data-page="projects">Projects</button><button data-page="links">Links</button><button data-page="guestbook">Guestbook</button>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<a href="#home" data-page="home" aria-current="page">Home</a><a href="#profile" data-page="profile">Profile</a><a href="#projects" data-page="projects">Projects</a><a href="#links" data-page="links">Links</a><a href="#guestbook" data-page="guestbook">Guestbook</a>
 </nav>
-<section class="site-view active" id="site-home"><div class="site-card"><h1>kzzlolz.love</h1><p>hey, you're here! ♡</p><p>Pick a place and have a look around.</p><div class="site-grid"><article><h2>Profile</h2><p>Me, music and the time around the world.</p><button data-page="profile">Open profile →</button></article><article><h2>Projects</h2><p>Things I've been making.</p><button data-page="projects">Explore →</button></article><article><h2>Links</h2><p>Find me elsewhere.</p><button data-page="links">Open links →</button></article><article><h2>Guestbook</h2><p>Say hi!</p><button data-page="guestbook">Visit →</button></article></div></div></section>
+<section class="site-view active" id="site-home"><div class="site-card"><h1>kzzlolz.love</h1><p>hey, you're here! ♡</p><p>Pick a place and have a look around.</p><div class="site-grid"><article><h2>Profile</h2><p>Me, music and the time around the world.</p><a href="#profile" data-page="profile">Open profile →</a></article><article><h2>Projects</h2><p>Things I've been making.</p><a href="#projects" data-page="projects">Explore →</a></article><article><h2>Links</h2><p>Find me elsewhere.</p><a href="#links" data-page="links">Open links →</a></article><article><h2>Guestbook</h2><p>Say hi!</p><a href="#guestbook" data-page="guestbook">Visit →</a></article></div></div></section>
 <section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
 <section class="site-view" id="site-links"><div class="site-card"><h1>Links</h1><p>Find me around the internet.</p><div class="site-grid" id="site-links-list"></div></div></section>
 <section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section><div class="page-layout">
@@ -545,4 +562,26 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   setInterval(render,1000);
 })();
 
+</script><script>
+(()=>{
+const nav=document.getElementById('site-nav');
+const pages=['home','profile','projects','links','guestbook'];
+function route(){
+ const page=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ document.body.dataset.page=page;
+ document.querySelectorAll('.site-view').forEach(el=>el.classList.toggle('active',el.id==='site-'+page));
+ nav.querySelectorAll('a').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(page==='profile'){const layout=document.querySelector('.page-layout');layout.classList.add('mobile-mode');document.querySelectorAll('.page-layout .profile,.page-layout .side-panel').forEach(el=>el.classList.remove('is-active'));document.getElementById('profile-panel').classList.add('is-active');document.getElementById('page-label').textContent='Profile · 1 / 3';}
+ window.scrollTo(0,0);
+}
+const links=document.getElementById('site-links-list');
+document.querySelectorAll('.links-list a').forEach(a=>{const item=document.createElement('article');const copy=a.cloneNode(true);copy.style.cssText='display:flex;align-items:center;gap:10px;color:#eaf8ff;text-decoration:none';item.append(copy);links.append(item)});
+function enter(){document.body.classList.add('is-open');nav.hidden=false;route();}
+document.getElementById('open-profile').addEventListener('click',enter);
+document.getElementById('open-profile').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
+window.addEventListener('hashchange',route);
+route();
+})();
 </script>
+</body>
+</html>
