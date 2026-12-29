@@ -154,7 +154,7 @@ body .mobile-page-nav{display:none!important}
 <style>
 .site-nav{position:fixed;z-index:8;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:6px;border:1px solid #a9e2ff66;border-radius:20px;background:#0b2234ef;backdrop-filter:blur(16px)}
 .site-nav button,.site-card button{border:0;background:transparent;color:#c9edff;padding:10px 13px;border-radius:13px;font:12px var(--sans);cursor:pointer;white-space:nowrap}
-.site-nav button[aria-current="page"],.site-nav button:hover{background:#9bdcff33;color:white}
+.site-nav button:hover{color:white}
 .site-view{display:none;width:min(100%,700px);position:relative;z-index:2;margin:70px auto 20px}
 .site-view.active{display:block}
 /* Profile content stays visible in the continuous scrolling layout. */
@@ -217,6 +217,21 @@ body .mobile-page-nav{display:none!important}
   #site-profile .profile{margin:55px auto 0!important}
 }
 </style>
+<style>
+/* Scroll reveal: each main section softly appears as it enters the viewport. */
+.site-view{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.site-view.is-visible{
+  opacity:1!important;
+  transform:translateY(0);
+}
+@media(prefers-reduced-motion:reduce){
+  .site-view{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
 <script>
 /* Remove legacy hash routes so the site keeps a clean URL while scrolling. */
 if (window.location.hash) {
@@ -226,7 +241,7 @@ if (window.location.hash) {
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<button type="button" data-scroll="site-home" aria-current="page">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-projects">Projects</button><button type="button" data-scroll="site-guestbook">Guestbook</button>
+<button type="button" data-scroll="site-home">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-projects">Projects</button><button type="button" data-scroll="site-guestbook">Guestbook</button>
 </nav>
 <section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">SINGAPORE · ONLINE SOMEWHERE</p><h1>hey, i'm<br><span>kzzlolz.</span></h1><p>Making things, collecting little moments, and figuring it out along the way.</p><button class="hero-link" type="button" data-scroll="site-profile">more about me ↗</button></div><img class="home-avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzzlolz profile picture"><span class="scroll-note">explore ↓</span></div></section>
 <section class="site-view" id="site-profile"><div class="page-layout">
@@ -594,6 +609,23 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 
 </script><script>
 (()=>{document.querySelectorAll('[data-scroll]').forEach(control=>control.addEventListener('click',()=>{document.getElementById(control.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});}));})();
+/* Reveal each page as it scrolls into view. */
+(()=>{
+  const sections=document.querySelectorAll(".site-view");
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches){
+    sections.forEach(section=>section.classList.add("is-visible"));
+    return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:"0px 0px -6% 0px"});
+  sections.forEach(section=>observer.observe(section));
+})();
 </script>
 </body>
 </html>
