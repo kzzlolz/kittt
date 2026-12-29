@@ -189,6 +189,12 @@ body .mobile-page-nav{display:none!important}
 #site-profile.site-view{display:block!important;visibility:visible!important;opacity:1!important}
 #site-profile .profile{display:flex!important;visibility:visible!important}
 </style>
+<script>
+/* Remove legacy hash routes so the site keeps a clean URL while scrolling. */
+if (window.location.hash) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+</script>
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
