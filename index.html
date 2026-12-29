@@ -134,7 +134,7 @@ h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
  .links-panel,.world-clock-panel{transform:none}
 }
 
-</style>
+body{background:#08090f!important;background-image:radial-gradient(ellipse at 15% 5%,#30265b 0%,transparent 48%),radial-gradient(ellipse at 83% 0%,#194e78 0%,transparent 52%)!important;background-attachment:fixed!important}.site-nav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;top:28px!important}.site-nav a{background:transparent!important;color:#a9a8bd!important}.site-nav a:hover,.site-nav a[aria-current=page]{color:#e5d7ff!important}.site-card{background:#0b0c14b8!important;border:1px solid #b7a5e522!important;border-radius:12px!important;box-shadow:none!important}.home-hero{min-height:65vh;display:grid;grid-template-columns:1fr 190px;align-content:center;align-items:center;gap:40px;position:relative;background:transparent!important;border:0!important}.home-hero h1{font-family:var(--sans);letter-spacing:-.06em;font-size:clamp(48px,8vw,82px);line-height:.98;color:#f2edff;-webkit-text-fill-color:initial;-webkit-text-stroke:0;filter:none;margin:12px 0 22px}.home-hero h1 span{color:#aebdff}.home-hero p{color:#b8b6ca;max-width:380px}.home-hero .eyebrow{font-size:10px;letter-spacing:.18em;color:#9b9ac1}.home-avatar{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 0 60px #7874c333}.hero-link{display:inline-block;margin-top:18px;color:#c5c8ff;text-decoration:none}.scroll-note{position:absolute;bottom:10px;left:50%;color:#77758e;font-size:11px}.site-grid article{background:#0a0b12aa;border:1px solid #b7a5e522;border-radius:10px}@media(max-width:650px){.home-hero{grid-template-columns:1fr;gap:24px}.home-avatar{width:140px;grid-row:1}.scroll-note{display:none}}</style>
 <style>
 .site-nav{position:fixed;z-index:8;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:6px;border:1px solid #a9e2ff66;border-radius:20px;background:#0b2234ef;backdrop-filter:blur(16px)}
 .site-nav button,.site-card button{border:0;background:transparent;color:#c9edff;padding:10px 13px;border-radius:13px;font:12px var(--sans);cursor:pointer;white-space:nowrap}
@@ -173,7 +173,7 @@ body:not([data-page=profile]) .page-layout,body:not([data-page=profile]) .side-p
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
 <a href="#home" data-page="home" aria-current="page">Home</a><a href="#profile" data-page="profile">Profile</a><a href="#projects" data-page="projects">Projects</a><a href="#links" data-page="links">Links</a><a href="#guestbook" data-page="guestbook">Guestbook</a>
 </nav>
-<section class="site-view active" id="site-home"><div class="site-card"><h1>kzzlolz.love</h1><p>hey, you're here! ♡</p><p>Pick a place and have a look around.</p><div class="site-grid"><article><h2>Profile</h2><p>Me, music and the time around the world.</p><a href="#profile" data-page="profile">Open profile →</a></article><article><h2>Projects</h2><p>Things I've been making.</p><a href="#projects" data-page="projects">Explore →</a></article><article><h2>Links</h2><p>Find me elsewhere.</p><a href="#links" data-page="links">Open links →</a></article><article><h2>Guestbook</h2><p>Say hi!</p><a href="#guestbook" data-page="guestbook">Visit →</a></article></div></div></section>
+<section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">SINGAPORE · ONLINE SOMEWHERE</p><h1>hey, i'm<br><span>kzzlolz.</span></h1><p>Making things, collecting little moments, and figuring it out along the way.</p><a class="hero-link" href="#profile" data-page="profile">more about me ↗</a></div><img class="home-avatar" src="./3b606c3413d05adae8f4b37e5f7a9b5d.jpg" alt="Kzzlolz profile picture"><span class="scroll-note">explore ↓</span></div></section>
 <section class="site-view" id="site-projects"><div class="site-card"><h1>Projects</h1><p>Stuff I'm working on ♡</p><div class="site-grid"><article><h2>Kira</h2><p>A Discord bot project.</p></article><article><h2>Dreamy Cascade</h2><p>Another project in the works.</p></article><article><h2>More soon</h2><p>Still figuring things out.</p></article></div></div></section>
 <section class="site-view" id="site-links"><div class="site-card"><h1>Links</h1><p>Find me around the internet.</p><div class="site-grid" id="site-links-list"></div></div></section>
 <section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section><div class="page-layout">
@@ -336,7 +336,7 @@ trackSeek.addEventListener("change", () => {
 });
 
 /* Keep the browser tab visually blank with a zero-width space. */
-document.title = "\u200B";
+// Tab title is animated by the head script.
 
 /* Show the next midnight in Singapore, converted to each visitor's local timezone. */
 const midnightLabel = document.getElementById("midnight-time");
