@@ -63,14 +63,7 @@ h1{display:inline-block;font:600 clamp(27px,6vw,34px)/1.15 "Cormorant Garamond",
 /* Gummy-style name motion: a soft, repeating squash and stretch. */
 h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
 @keyframes gummy-bounce{0%,100%{transform:translateY(0) scale(1,1)}18%{transform:translateY(-3px) scale(1.055,.94)}34%{transform:translateY(0) scale(.96,1.06)}50%{transform:translateY(-1px) scale(1.025,.98)}68%{transform:translateY(0) scale(1,1)}}
-.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#4c9fc7b8 0,transparent 55%),linear-gradient(145deg,#071521,#102b40 55%,#06111d);transition:opacity .65s ease,visibility .65s ease}
-.intro:before{content:"";position:absolute;inset:0;opacity:.23;background-image:radial-gradient(#d9f3ff 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
-.intro-inner{position:relative;text-align:center;display:grid;justify-items:center;gap:18px}
-.open-text{color:#e5f6ff;font:600 clamp(34px,8vw,52px)/1 var(--mono);letter-spacing:.22em;cursor:pointer;text-shadow:0 5px 28px #68bdf388;user-select:none;transition:color .2s ease,text-shadow .2s ease,transform .2s ease}
-.open-text:hover,.open-text:focus-visible{color:#fff;outline:none;text-shadow:0 0 24px #9bdcff,0 5px 28px #68bdf388;transform:scale(1.04)}
-body.is-open .intro{opacity:0;visibility:hidden;pointer-events:none}
-body:not(.is-open) .profile,body:not(.is-open) .world-clock-panel{visibility:hidden;opacity:0;transform:translateY(10px)}
-body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+.intro{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){h1{animation:none!important}.intro,.profile{transition:none!important}}
 
 @media(max-width:420px){.profile{padding:28px 19px 23px}.avatar-wrap{width:174px;height:174px}.avatar{width:128px;height:128px}.avatar-decoration{width:150px;height:150px}h1{font-size:29px}.social{padding:8px 11px}}
@@ -133,14 +126,12 @@ body.is-open .profile,body.is-open .world-clock-panel{visibility:visible;opacity
 @media(prefers-reduced-motion:reduce){.side-panel,.mobile-page-nav,.page-layout.mobile-mode .profile.is-active,.page-layout.mobile-mode .side-panel.is-active{transition:none!important;animation:none!important}}
 \n
 /* Keep both side panels tucked away until the profile is opened. */
-body:not(.is-open) .links-panel{visibility:hidden;opacity:0;transform:translate(calc(-100% + 42px),-50%)}
-body.is-open .links-panel{visibility:visible;opacity:.92;transform:translate(calc(-100% + 42px),-50%)}
-body.is-open .links-panel:hover,body.is-open .links-panel:focus-within{transform:translate(0,-50%)}
-body.is-open .world-clock-panel{transform:translate(calc(100% - 42px),-50%)}
-body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-within{transform:translate(0,-50%)}
+.links-panel{visibility:visible;opacity:.92;transform:translate(calc(-100% + 42px),-50%)}
+.links-panel:hover,.links-panel:focus-within{transform:translate(0,-50%)}
+.world-clock-panel{transform:translate(calc(100% - 42px),-50%)}
+.world-clock-panel:hover,.world-clock-panel:focus-within{transform:translate(0,-50%)}
 @media(max-width:780px){
- body.is-open .links-panel,body.is-open .world-clock-panel{transform:none}
- body:not(.is-open) .links-panel{transform:none}
+ .links-panel,.world-clock-panel{transform:none}
 }
 
 </style>
@@ -149,8 +140,8 @@ body.is-open .world-clock-panel:hover,body.is-open .world-clock-panel:focus-with
 .site-nav button,.site-card button{border:0;background:transparent;color:#c9edff;padding:10px 13px;border-radius:13px;font:12px var(--sans);cursor:pointer;white-space:nowrap}
 .site-nav button[aria-current="page"],.site-nav button:hover{background:#9bdcff33;color:white}
 .site-view{display:none;width:min(100%,700px);position:relative;z-index:2;margin:70px auto 20px}
-body.is-open .site-view.active{display:block}
-body.is-open:not([data-page="profile"]) .page-layout,body.is-open:not([data-page="profile"]) .side-panel,body.is-open:not([data-page="profile"]) .mobile-page-nav{display:none!important}
+.site-view.active{display:block}
+body:not([data-page="profile"]) .page-layout,body:not([data-page="profile"]) .side-panel,body:not([data-page="profile"]) .mobile-page-nav{display:none!important}
 .site-card{padding:30px;border:1px solid #a9e2ff66;border-radius:26px;background:linear-gradient(145deg,#28658bef,#174764f5,#0b2234f7);box-shadow:0 28px 90px #0009;text-align:center}
 .site-card h1{animation:none;transform:none}
 .site-card h2{font-family:var(--serif);color:#c9edff}
@@ -172,17 +163,12 @@ body.is-open:not([data-page="profile"]) .page-layout,body.is-open:not([data-page
 .site-grid article{transition:transform .2s,border-color .2s;padding:22px}
 .site-grid article:hover{transform:translateY(-3px);border-color:#9bdcff}
 .site-grid a{display:inline-block;color:#bce8ff;margin-top:8px}
-body.is-open .profile{margin-top:70px}
-body.is-open:not([data-page=profile]) .page-layout,body.is-open:not([data-page=profile]) .side-panel,body.is-open:not([data-page=profile]) .mobile-page-nav{display:none!important}
-body.is-open .site-view.active{display:block}
-@media(max-width:780px){.site-nav{top:8px}.site-nav a{padding:9px 8px;font-size:11px}.site-view{margin-top:65px}body.is-open .profile{margin-top:55px}}
+.profile{margin-top:70px}
+body:not([data-page=profile]) .page-layout,body:not([data-page=profile]) .side-panel,body:not([data-page=profile]) .mobile-page-nav{display:none!important}
+.site-view.active{display:block}
+@media(max-width:780px){.site-nav{top:8px}.site-nav a{padding:9px 8px;font-size:11px}.site-view{margin-top:65px}.profile{margin-top:55px}}
 </style></head>
 <body>
-<section class="intro" id="intro" aria-label="Welcome">
-  <div class="intro-inner">
-    <span class="open-text" id="open-profile" role="button" tabindex="0">OPEN</span>
-  </div>
-</section>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
 <a href="#home" data-page="home" aria-current="page">Home</a><a href="#profile" data-page="profile">Profile</a><a href="#projects" data-page="projects">Projects</a><a href="#links" data-page="links">Links</a><a href="#guestbook" data-page="guestbook">Guestbook</a>
 </nav>
@@ -255,7 +241,7 @@ body.is-open .site-view.active{display:block}
 <script>
 /* Keep Spotify playing in a tiny background embed and mirror its state in our custom bar. */
 let spotifyController = null;
-let openRequested = false;
+
 let currentTrackUri = "";
 let trackDuration = 0;
 let seeking = false;
@@ -309,7 +295,7 @@ window.onSpotifyIframeApiReady = (IFrameAPI) => {
   IFrameAPI.createController(element, options, (controller) => {
     spotifyController = controller;
     controller.addListener("ready", () => {
-      if (openRequested) controller.play();
+
     });
     controller.addListener("playback_started", (event) => {
       if (event.data && event.data.playingURI) showTrack(event.data.playingURI);
@@ -335,21 +321,7 @@ spotifyApiScript.src = "https://open.spotify.com/embed/iframe-api/v1";
 spotifyApiScript.async = true;
 document.body.appendChild(spotifyApiScript);
 
-/* Start playback directly from the visitor's OPEN click. */
-const openProfile = document.getElementById("open-profile");
-function openTheProfile() {
-  openRequested = true;
-  document.body.classList.add("is-open");
-  if (spotifyController) spotifyController.play();
-}
-openProfile.addEventListener("click", openTheProfile);
-openProfile.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    openTheProfile();
-  }
-});
-
+/* Playback starts only when the visitor uses the music controls. */
 trackToggle.addEventListener("click", () => {
   if (spotifyController) spotifyController.togglePlay();
 });
@@ -576,9 +548,6 @@ function route(){
 }
 const links=document.getElementById('site-links-list');
 document.querySelectorAll('.links-list a').forEach(a=>{const item=document.createElement('article');const copy=a.cloneNode(true);copy.style.cssText='display:flex;align-items:center;gap:10px;color:#eaf8ff;text-decoration:none';item.append(copy);links.append(item)});
-function enter(){document.body.classList.add('is-open');nav.hidden=false;route();}
-document.getElementById('open-profile').addEventListener('click',enter);
-document.getElementById('open-profile').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
 window.addEventListener('hashchange',route);
 route();
 })();
