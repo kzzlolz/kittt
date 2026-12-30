@@ -513,19 +513,20 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
     <div class="projects-heading"><p class="eyebrow">A FEW THINGS I'VE MADE</p><h1>Projects</h1><p>Little ideas that turned into something.</p></div>
     <div class="project-display" aria-live="polite">
       <div class="project-art-wrap">
-        <img class="project-art" id="project-art" src="https://opengraph.githubassets.com/1/kzzlolz/kira-bot" alt="Kira Bot project preview">
+        <img class="project-art" id="project-art" src="https://opengraph.githubassets.com/1/kzzlolz/dreamy-cascade" alt="Dreamy Cascade project preview">
       </div>
       <div class="project-copy">
-        <span class="project-index" id="project-index">01 / 03</span>
-        <h2 id="project-name">Kira Bot</h2>
-        <p id="project-description">A Discord bot I'm building and shaping along the way.</p>
-        <a class="project-link" id="project-link" href="https://github.com/kzzlolz/kira-bot" target="_blank" rel="noopener noreferrer">View project ↗</a>
+        <span class="project-index" id="project-index">01 / 04</span>
+        <h2 id="project-name">Dreamy Cascade</h2>
+        <p id="project-description">Web + Discord server · 2026 · Ended</p>
+        <a class="project-link" id="project-link" href="https://github.com/kzzlolz/dreamy-cascade" target="_blank" rel="noopener noreferrer">View project ↗</a>
       </div>
     </div>
     <div class="project-switcher" aria-label="Choose a project">
-      <button class="project-choice active" type="button" data-project="0" aria-pressed="true"><span>01</span>Kira Bot</button>
-      <button class="project-choice" type="button" data-project="1" aria-pressed="false"><span>02</span>Dreamy Cascade</button>
-      <button class="project-choice" type="button" data-project="2" aria-pressed="false"><span>03</span>More soon</button>
+      <button class="project-choice active" type="button" data-project="0" aria-pressed="true"><span>01</span>Dreamy Cascade</button>
+      <button class="project-choice" type="button" data-project="1" aria-pressed="false"><span>02</span>Kira</button>
+      <button class="project-choice" type="button" data-project="2" aria-pressed="false"><span>03</span>Mio Haimiya</button>
+      <button class="project-choice" type="button" data-project="3" aria-pressed="false"><span>04</span>Itsuki Nanako</button>
     </div>
   </div>
 </section>
@@ -903,9 +904,10 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 <script>
 (()=>{
  const projects=[
-  {name:"Kira Bot",description:"A Discord bot I'm building and shaping along the way.",image:"https://opengraph.githubassets.com/1/kzzlolz/kira-bot",alt:"Kira Bot GitHub project preview",url:"https://github.com/kzzlolz/kira-bot"},
-  {name:"Dreamy Cascade",description:"A dreamy little community project with its own world and atmosphere.",image:"https://opengraph.githubassets.com/1/kzzlolz/dreamy-cascade",alt:"Dreamy Cascade GitHub project preview",url:"https://github.com/kzzlolz/dreamy-cascade"},
-  {name:"More soon",description:"There's more taking shape. I'll add it here when it's ready.",image:"",alt:"More projects coming soon",url:""}
+  {name:"Dreamy Cascade",description:"Web + Discord server · 2026 · Ended",image:"https://opengraph.githubassets.com/1/kzzlolz/dreamy-cascade",alt:"Dreamy Cascade GitHub project preview",url:"https://github.com/kzzlolz/dreamy-cascade"},
+  {name:"Kira",description:"All-in-one Discord bot · 2026",image:"https://opengraph.githubassets.com/1/kzzlolz/kira-bot",alt:"Kira GitHub project preview",url:"https://github.com/kzzlolz/kira-bot"},
+  {name:"Mio Haimiya",description:"Discord moderation bot · 2026 · Ended",image:"",alt:"Mio Haimiya",url:""},
+  {name:"Itsuki Nanako",description:"All-in-one Discord bot · 2026 · Ended",image:"",alt:"Itsuki Nanako",url:""}
  ];
  const art=document.getElementById("project-art"),name=document.getElementById("project-name"),desc=document.getElementById("project-description"),index=document.getElementById("project-index"),link=document.getElementById("project-link"),choices=[...document.querySelectorAll(".project-choice")];
  if(!art||!name||!desc||!index||!link)return;
@@ -915,7 +917,7 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   window.setTimeout(()=>{
    if(p.image){art.src=p.image;art.style.display="block";art.alt=p.alt}
    else{art.removeAttribute("src");art.style.display="none";art.alt=p.alt}
-   name.textContent=p.name;desc.textContent=p.description;index.textContent=String(n+1).padStart(2,"0")+" / 03";
+   name.textContent=p.name;desc.textContent=p.description;index.textContent=String(n+1).padStart(2,"0")+" / 04";
    link.href=p.url||"#";link.style.display=p.url?"inline-block":"none";
    art.style.opacity="1";
   },120);
@@ -1069,4 +1071,14 @@ body .home-hero p{margin-inline:auto!important}
 body #site-guestbook .site-card{align-items:center!important;text-align:center!important}
 body #site-guestbook .site-card:after{align-self:center!important}
 @media(max-width:680px){body .site-view,body #site-profile{width:calc(100% - 32px)!important}}
+</style>
+
+<style id="extra-spacing">
+body .site-view{padding-top:clamp(100px,14vw,190px)!important;padding-bottom:clamp(180px,22vw,320px)!important}
+body #site-home{padding-top:110px!important;padding-bottom:180px!important}
+body #site-projects .projects-heading{margin-bottom:clamp(65px,9vw,125px)!important}
+body #site-projects .project-display{gap:clamp(55px,8vw,100px)!important}
+body #site-projects .project-switcher{margin-top:clamp(70px,10vw,135px)!important;padding-top:36px!important;gap:18px 26px!important}
+#site-nav{gap:clamp(20px,4vw,64px)!important}
+@media(max-width:680px){body .site-view{padding-top:95px!important;padding-bottom:190px!important}body #site-projects .project-display{gap:45px!important}body #site-projects .project-switcher{gap:14px!important}#site-nav{gap:14px!important}}
 </style>
