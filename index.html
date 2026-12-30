@@ -520,7 +520,6 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
         <span class="project-index" id="project-index">01 / 04</span>
         <h2 id="project-name">Dreamy Cascade</h2>
         <p id="project-description">Web + Discord server · 2026 · Ended</p>
-        <a class="project-link" id="project-link" href="https://github.com/kzzlolz/dreamy-cascade" target="_blank" rel="noopener noreferrer">View project ↗</a>
       </div>
     </div>
     <div class="project-switcher" aria-label="Choose a project">
@@ -909,8 +908,8 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   {name:"Mio Haimiya",description:"Discord moderation bot · 2026 · Ended",image:"./0b5faffafc53b231008488fa7c43aa15.jpg",alt:"Mio Haimiya project image",url:""},
   {name:"Itsuki Nanako",description:"All-in-one Discord bot · 2026 · Ended",image:"./NIIbmeMDY60DuuQfZLMoUkUJhdV9Y5GtNrgQS_JwCa0KNr8EfTAMukdU0L0LoE9fY9DfT8M7DCf_9mEpkVMfxoQi1aHXOBneWKqtfndQglCU3gEUDrylYll0cUbr-r22mDv4wa4yhCydXn5-QISdtpwOIC3guJcD55VOONPXJu-v6mESpmUg4NO47RsxDoKg.jpeg",alt:"Itsuki Nanako project image",url:""}
  ];
- const art=document.getElementById("project-art"),name=document.getElementById("project-name"),desc=document.getElementById("project-description"),index=document.getElementById("project-index"),link=document.getElementById("project-link"),choices=[...document.querySelectorAll(".project-choice")];
- if(!art||!name||!desc||!index||!link)return;
+ const art=document.getElementById("project-art"),name=document.getElementById("project-name"),desc=document.getElementById("project-description"),index=document.getElementById("project-index"),choices=[...document.querySelectorAll(".project-choice")];
+ if(!art||!name||!desc||!index)return;
  function selectProject(n){
   const p=projects[n];if(!p)return;
   art.style.opacity="0";
@@ -918,7 +917,6 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
    if(p.image){art.src=p.image;art.style.display="block";art.alt=p.alt}
    else{art.removeAttribute("src");art.style.display="none";art.alt=p.alt}
    name.textContent=p.name;desc.textContent=p.description;index.textContent=String(n+1).padStart(2,"0")+" / 04";
-   link.href=p.url||"#";link.style.display=p.url?"inline-block":"none";
    art.style.opacity="1";
   },120);
   choices.forEach((b,i)=>{const active=i===n;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
