@@ -947,6 +947,20 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   .site-view{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
 }
 </style>
+<style id="nav-fixed-visible">
+#site-nav,#site-nav.nav-hidden{
+ position:fixed!important;
+ top:18px!important;
+ left:50%!important;
+ z-index:100!important;
+ transform:translate3d(-50%,0,0)!important;
+ opacity:1!important;
+ visibility:visible!important;
+ pointer-events:auto!important;
+ transition:none!important;
+}
+@media(max-width:680px){#site-nav,#site-nav.nav-hidden{top:10px!important}}
+</style>
 </body>
 </html>
 
@@ -984,26 +998,8 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 
 
 
-<style id="nav-scroll-behavior">
-#site-nav{position:fixed!important;top:18px!important;left:50%!important;z-index:100!important;will-change:transform,opacity;transition:none!important}
-</style>
-<script id="nav-scroll-behavior-script">
-(()=>{
- const nav=document.getElementById("site-nav");if(!nav)return;
- let previousY=Math.max(0,window.scrollY),hidden=0,queued=false;
- const update=()=>{
-  const y=Math.max(0,window.scrollY),delta=y-previousY;
-  hidden=y<24?0:Math.max(0,Math.min(1,hidden+delta/180));
-  const eased=hidden*hidden*(3-2*hidden);
-  nav.style.transform="translate3d(-50%,"+(-145*eased)+"%,0)";
-  nav.style.opacity=String(1-eased);
-  nav.style.pointerEvents=hidden>.99?"none":"auto";
-  previousY=y;queued=false;
- };
- window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});
- update();
-})();
-</script>
+
+
 <style id="spacing-polish">
 /* Section rhythm: space belongs to sections, not collapsing margins. */
 :root{--section-top:clamp(56px,6vw,88px);--section-bottom:clamp(120px,12vw,168px)}
