@@ -836,7 +836,7 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
  document.querySelectorAll("[data-scroll]").forEach(control=>control.addEventListener("click",()=>{
   const target=document.getElementById(control.dataset.scroll);if(!target)return;
   cancelAnimationFrame(frame);
-  const start=window.scrollY,end=Math.max(0,Math.min(document.documentElement.scrollHeight-window.innerHeight,start+target.getBoundingClientRect().top)),distance=end-start;
+  const start=window.scrollY,rect=target.getBoundingClientRect(),targetCenter=start+rect.top+rect.height/2,viewportCenter=window.innerHeight/2,end=Math.max(0,Math.min(document.documentElement.scrollHeight-window.innerHeight,targetCenter-viewportCenter)),distance=end-start;
   if(reduced.matches){window.scrollTo(0,end);return}
   const duration=Math.max(650,Math.min(1150,650+Math.abs(distance)*.22));
   const begin=performance.now();
