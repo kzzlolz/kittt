@@ -125,7 +125,7 @@ h1{animation:gummy-bounce 1.35s ease-in-out infinite;will-change:transform}
 @keyframes mobilePageIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:420px){.clock-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.side-panel,.mobile-page-nav,.page-layout.mobile-mode .profile.is-active,.page-layout.mobile-mode .side-panel.is-active{transition:none!important;animation:none!important}}
-\n
+
 /* Keep both side panels tucked away until the profile is opened. */
 .links-panel{visibility:visible;opacity:.92;transform:translate(calc(-100% + 42px),-50%)}
 .links-panel:hover,.links-panel:focus-within{transform:translate(0,-50%)}
@@ -910,13 +910,27 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
  ];
  const art=document.getElementById("project-art"),name=document.getElementById("project-name"),desc=document.getElementById("project-description"),index=document.getElementById("project-index"),choices=[...document.querySelectorAll(".project-choice")];
  if(!art||!name||!desc||!index)return;
+ let switchToken=0;
  function selectProject(n){
   const p=projects[n];if(!p)return;
+  const token=++switchToken;
   art.style.opacity="0";
   window.setTimeout(()=>{
-   if(p.image){art.src=p.image;art.style.display="block";art.alt=p.alt}
-   else{art.removeAttribute("src");art.style.display="none";art.alt=p.alt}
-   name.textContent=p.name;desc.textContent=p.description;index.textContent=String(n+1).padStart(2,"0")+" / 04";
+   if(token!==switchToken)return;
+   art.onerror=null;
+   if(p.image){
+    art.src=p.image;
+    art.style.display="block";
+    art.alt=p.alt;
+    art.onerror=()=>{if(token===switchToken)art.style.display="none"};
+   }else{
+    art.removeAttribute("src");
+    art.style.display="none";
+    art.alt=p.alt;
+   }
+   name.textContent=p.name;
+   desc.textContent=p.description;
+   index.textContent=String(n+1).padStart(2,"0")+" / 04";
    art.style.opacity="1";
   },120);
   choices.forEach((b,i)=>{const active=i===n;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
@@ -926,29 +940,6 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 </script>
 
 
-<style id="site-wide-footer-style">
-.site-footer{
- width:min(100%,1120px);box-sizing:border-box;margin:0 auto 28px;padding:24px 12px 8px;
- border-top:1px solid #f2a6b826;display:flex;justify-content:center;align-items:center;gap:9px;
- color:#c6aab2;font:500 10px/1.5 var(--mono);letter-spacing:.09em;text-align:center
-}
-.site-footer span{color:#f2a6b8;font-size:11px}
-</style>
-
-
-<style id="scroll-linked-section-motion">
-/* Each section rises into view and fades away upward as it passes. */
-.site-view{
-  opacity:0;
-  transform:translate3d(0,34px,0);
-  transition:opacity .12s linear,transform .12s linear!important;
-  will-change:opacity,transform;
-}
-.site-view.is-visible{opacity:1}
-@media(prefers-reduced-motion:reduce){
-  .site-view{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
-}
-</style>
 <style id="nav-fixed-visible">
 #site-nav,#site-nav.nav-hidden{
  position:fixed!important;
@@ -963,8 +954,8 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
 }
 @media(max-width:680px){#site-nav,#site-nav.nav-hidden{top:10px!important}}
 </style>
-</body>
-</html>
+
+
 
 
 
@@ -993,8 +984,8 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
   .site-view{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
 }
 </style>
-</body>
-</html>
+
+
 
 
 
@@ -1275,3 +1266,5 @@ body #site-home .home-hero>div>p:last-child{
   filter:drop-shadow(0 0 12px #ff4fcf99)!important;
 }
 </style>
+</body>
+</html>
