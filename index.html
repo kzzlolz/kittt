@@ -444,7 +444,7 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 <button type="button" data-scroll="site-home">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-projects">Projects</button>
 </nav>
 
-<section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">My Personal Profile &lt;3</p><h1>Hey there!<br><span>I'm Kzz</span></h1><p>A fussy kitten who loves playing (and sleeping) :3</p></div><img class="home-avatar" src="./068c7b99-35c5-4720-a85b-75cb94c456c9.png" alt="Kzzlolz profile picture"></div></section>
+<section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">My Personal Profile &lt;3</p><h1>Hey there!<br><span>I'm Kzz</span></h1><p>A fussy kitten who loves playing (and sleeping) :3</p></div></div></section>
 
 <section class="site-view" id="site-profile"><div class="page-layout">
 <aside class="side-panel links-panel" id="links-panel" aria-label="Links"><h2>Links</h2><nav class="links-list" aria-label="My links">
@@ -1230,4 +1230,38 @@ body #site-home .home-hero:before,
 body #site-home .home-hero:after{display:none!important}
 body #site-home .home-hero>div{background:transparent!important}
 body #site-home .home-avatar{box-shadow:0 0 60px #f2a6b822!important}
+</style>
+
+
+<style id="polished-text-only-home">
+/* A clean, text-led Home hero with no decorative dash or image. */
+body #site-home .home-hero{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  min-height:58vh!important;padding:50px 24px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important;
+}
+body #site-home .home-hero>div{width:min(100%,760px)!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+body #site-home .home-hero .eyebrow{
+  margin:0 0 24px!important;color:#e6a8c4!important;font:500 10px/1.6 var(--mono)!important;
+  letter-spacing:.24em!important;text-transform:uppercase!important;
+}
+body #site-home .home-hero .eyebrow:before{content:none!important;display:none!important}
+body #site-home .home-hero h1{
+  margin:0 0 22px!important;font-size:clamp(48px,8vw,88px)!important;line-height:.98!important;
+  letter-spacing:-.075em!important;font-weight:700!important;color:#fff0f5!important;
+  text-shadow:0 8px 38px #e98ab533!important;
+}
+body #site-home .home-hero h1 span{
+  color:#f2a6c8!important;background:linear-gradient(100deg,#f6c6d9,#dca8f4 55%,#b9baff)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+body #site-home .home-hero>div>p:last-child{
+  max-width:420px!important;margin:0!important;color:#c9b9c5!important;font-size:13px!important;
+  line-height:1.9!important;letter-spacing:.025em!important;
+}
+@media(max-width:680px){
+  body #site-home .home-hero{min-height:52vh!important;padding:42px 10px!important}
+  body #site-home .home-hero h1{font-size:clamp(43px,12vw,64px)!important}
+  body #site-home .home-hero .eyebrow{margin-bottom:18px!important}
+}
 </style>
