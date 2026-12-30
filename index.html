@@ -865,8 +865,8 @@ setInterval(updateMidnightForVisitor, 60 * 1000);
       const enter=clamp((height*.88-rect.top)/(height*.34));
       const leave=clamp((rect.bottom-height*.12)/(height*.34));
       const progress=Math.min(enter,leave);
-      section.style.opacity=String(progress);
-      section.style.transform="translate3d(0,"+((1-progress)*34)+"px,0)";
+      section.style.setProperty("opacity",String(progress),"important");
+      section.style.setProperty("transform","translate3d(0,"+((1-progress)*34)+"px,0)","important");
       section.classList.toggle("is-visible",progress>.02);
     });
     ticking=false;
@@ -1189,5 +1189,17 @@ body #site-home .home-avatar{
   }
   body #site-home .home-avatar{width:112px!important}
   body #site-home .home-hero h1{font-size:clamp(32px,9vw,44px)!important}
+}
+</style>
+
+
+<style id="scroll-fade-priority-fix">
+/* Let the scroll script control opacity and movement, including over legacy rules. */
+.site-view{
+  transition:opacity .08s linear,transform .08s linear!important;
+  will-change:opacity,transform;
+}
+@media(prefers-reduced-motion:reduce){
+  .site-view{opacity:1!important;transform:none!important;transition:none!important}
 }
 </style>
