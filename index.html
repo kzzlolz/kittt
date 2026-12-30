@@ -441,7 +441,7 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<button type="button" data-scroll="site-home">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-projects">Projects</button><button type="button" data-scroll="site-guestbook">Guestbook</button>
+<button type="button" data-scroll="site-home">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-projects">Projects</button>
 </nav>
 
 <section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">My Personal Profile &lt;3</p><h1>Hey there!<br><span>I'm Kzz</span></h1><p>A fussy kitten who loves playing (and sleeping) :3</p></div><img class="home-avatar" src="./068c7b99-35c5-4720-a85b-75cb94c456c9.png" alt="Kzzlolz profile picture"></div></section>
@@ -511,7 +511,7 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 
 <section class="site-view" id="site-projects">
   <div class="site-card projects-showcase">
-    <div class="projects-heading"><p class="eyebrow">A FEW THINGS I'VE MADE</p><h1>Projects</h1><p>Little ideas that turned into something.</p></div>
+    <div class="projects-heading"><h1>Projects</h1></div>
     <div class="project-display" aria-live="polite">
       <div class="project-art-wrap">
         <img class="project-art" id="project-art" src="./01785d677dff87c729169c9797a905de.jpg" alt="Dreamy Cascade project preview">
@@ -532,9 +532,8 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
   </div>
 </section>
 
-<section class="site-view" id="site-guestbook"><div class="site-card"><h1>Guestbook</h1><p>A place to say hi ♡</p><p>Message posting isn't connected yet.</p></div></section>
 <footer class="site-footer">© 2026 Kzz <span aria-hidden="true">✦</span> All Rights Reserved</footer>
-<nav class="mobile-page-nav" aria-label="Profile pages"><button type="button" id="page-prev" aria-label="Previous page">‹</button><span class="mobile-page-label" id="page-label" aria-live="polite">Profile · 1 / 3</span><button type="button" id="page-next" aria-label="Next page">›</button></nav>
+<nav class="mobile-page-nav" aria-label="Profile pages"><button type="button" id="page-prev" aria-label="Previous page">‹</button><span class="mobile-page-label" id="page-label" aria-live="polite">Profile · 1 / 2</span><button type="button" id="page-next" aria-label="Next page">›</button></nav>
 <script>
 /* Keep Spotify playing in a tiny background embed and mirror its state in our custom bar. */
 let spotifyController = null;
@@ -1082,4 +1081,30 @@ body #site-projects .project-display{gap:clamp(55px,8vw,100px)!important}
 body #site-projects .project-switcher{margin-top:clamp(70px,10vw,135px)!important;padding-top:36px!important;gap:18px 26px!important}
 #site-nav{gap:clamp(20px,4vw,64px)!important}
 @media(max-width:680px){body .site-view{padding-top:95px!important;padding-bottom:190px!important}body #site-projects .project-display{gap:45px!important}body #site-projects .project-switcher{gap:14px!important}#site-nav{gap:14px!important}}
+</style>
+
+
+<style id="compact-projects-and-sections">
+/* Keep section spacing intentional and the project showcase compact. */
+body .site-view{
+  padding-top:clamp(48px,6vw,76px)!important;
+  padding-bottom:clamp(64px,8vw,96px)!important;
+}
+body #site-home{padding-top:90px!important;padding-bottom:70px!important}
+body #site-projects{padding-top:76px!important;padding-bottom:90px!important}
+body #site-projects .projects-showcase{padding:clamp(22px,3vw,32px)!important}
+body #site-projects .projects-heading{margin:0 0 22px!important}
+body #site-projects .projects-heading h1{font-size:clamp(32px,4vw,42px)!important;margin:0!important}
+body #site-projects .project-display{gap:clamp(18px,3vw,30px)!important}
+body #site-projects .project-copy h2{font-size:clamp(23px,3vw,30px)!important;margin:8px 0!important}
+body #site-projects .project-copy p{font-size:13px!important;line-height:1.6!important}
+body #site-projects .project-switcher{margin-top:22px!important;padding-top:14px!important;gap:8px!important}
+body #site-projects .project-choice{padding:8px 10px!important;font-size:10px!important}
+@media(max-width:680px){
+  body .site-view{padding-top:48px!important;padding-bottom:72px!important}
+  body #site-projects{padding-top:54px!important;padding-bottom:72px!important}
+  body #site-projects .projects-showcase{padding:22px 18px!important}
+  body #site-projects .project-display{gap:16px!important}
+  body #site-projects .project-switcher{margin-top:18px!important;padding-top:12px!important}
+}
 </style>
