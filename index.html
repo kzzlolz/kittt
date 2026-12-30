@@ -1159,3 +1159,35 @@ body .site-footer{font-size:9px!important}
  #site-nav button{font-size:10px!important;padding:8px 9px!important}
 }
 </style>
+
+
+<style id="compact-home-container">
+/* Make the Home card more compact without changing the other sections. */
+body #site-home{
+  width:min(calc(100% - 48px),680px)!important;
+}
+body #site-home .home-hero{
+  width:100%!important;
+  min-height:0!important;
+  padding:30px 36px!important;
+  grid-template-columns:minmax(0,1fr) 132px!important;
+  gap:26px!important;
+}
+body #site-home .home-hero h1{
+  font-size:clamp(34px,5vw,54px)!important;
+  margin:8px 0 14px!important;
+}
+body #site-home .home-avatar{
+  width:132px!important;
+  max-width:100%!important;
+}
+@media(max-width:650px){
+  body #site-home{width:calc(100% - 32px)!important}
+  body #site-home .home-hero{
+    padding:24px 20px!important;
+    gap:18px!important;
+  }
+  body #site-home .home-avatar{width:112px!important}
+  body #site-home .home-hero h1{font-size:clamp(32px,9vw,44px)!important}
+}
+</style>
