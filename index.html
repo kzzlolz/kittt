@@ -1310,22 +1310,62 @@ body #site-home .home-hero h1 span{
 }
 </style>
 
+<style id="ubisoft-copy-modal-style">
+#ubisoft-copy-modal{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:20px;background:#08030bb8;backdrop-filter:blur(9px)}
+#ubisoft-copy-modal.is-open{display:grid}
+#ubisoft-copy-modal .ubisoft-modal-card{width:min(360px,100%);padding:26px;border:1px solid #f2a6b866;border-radius:22px;background:linear-gradient(145deg,#291a2b,#151020);box-shadow:0 24px 80px #0009;color:#fff;text-align:center}
+#ubisoft-copy-modal h2{margin:0 0 9px;color:#f5c4d8;font:600 25px/1.15 "Playfair Display",serif}
+#ubisoft-copy-modal p{margin:0 0 17px;color:#e7d9e8;font-size:13px;line-height:1.6}
+#ubisoft-copy-modal .ubisoft-username{display:block;margin:0 0 19px;padding:12px;border:1px solid #f2a6b855;border-radius:12px;background:#ffffff0b;color:#fff;font:600 16px var(--mono);letter-spacing:.4px}
+#ubisoft-copy-modal .ubisoft-modal-actions{display:flex;gap:9px}
+#ubisoft-copy-modal button{flex:1;min-height:42px;padding:10px 12px;border:1px solid #f2a6b855;border-radius:12px;background:#f2a6b820;color:#fff;font:600 12px var(--sans);cursor:pointer}
+#ubisoft-copy-modal button.primary{border-color:#f2a6b8;background:linear-gradient(120deg,#f2a6b8,#d6a8e8);color:#261525}
+#ubisoft-copy-modal button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<div id="ubisoft-copy-modal" aria-hidden="true">
+ <div class="ubisoft-modal-card" role="dialog" aria-modal="true" aria-labelledby="ubisoft-modal-title" aria-describedby="ubisoft-modal-description">
+  <h2 id="ubisoft-modal-title">Add me on Ubisoft</h2>
+  <p id="ubisoft-modal-description">Copy my username, then Ubisoft will open in a new tab.</p>
+  <span class="ubisoft-username" id="ubisoft-modal-username">Kzz_lolz</span>
+  <div class="ubisoft-modal-actions"><button type="button" id="ubisoft-modal-cancel">Cancel</button><button type="button" class="primary" id="ubisoft-modal-copy">Copy username</button></div>
+ </div>
+</div>
 <script>
 (()=>{
- document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
-  const value=button.dataset.copy;
-  const ubisoftTab=window.open("about:blank","_blank");
-  try{
-   if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(value);
-   else{
-    const field=document.createElement("textarea");field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
-    const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy failed");
-   }
-   if(ubisoftTab) ubisoftTab.location.href="https://www.ubisoft.com/";
-   const label=button.querySelector("span");const original=label.textContent;label.textContent="Copied!";button.setAttribute("aria-label","Copied Ubisoft username "+value);
-   clearTimeout(button._copyTimer);button._copyTimer=setTimeout(()=>{label.textContent=original;button.setAttribute("aria-label","Copy Ubisoft username "+value)},1500);
-  }catch(error){if(ubisoftTab)ubisoftTab.close();const label=button.querySelector("span");label.textContent="Copy failed";setTimeout(()=>label.textContent="Ubisoft",1500)}
+ const modal=document.getElementById("ubisoft-copy-modal");
+ const username=document.getElementById("ubisoft-modal-username");
+ const copyButton=document.getElementById("ubisoft-modal-copy");
+ const cancelButton=document.getElementById("ubisoft-modal-cancel");
+ let activeButton=null;
+ const close=()=>{modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");activeButton?.focus();activeButton=null};
+ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",()=>{
+  activeButton=button;username.textContent=button.dataset.copy;modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");copyButton.focus();
  }));
+ cancelButton.addEventListener("click",close);
+ modal.addEventListener("click",event=>{if(event.target===modal)close()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("is-open"))close()});
+ copyButton.addEventListener("click",async()=>{
+  const value=username.textContent;
+  const ubisoftTab=window.open("https://www.ubisoft.com/","_blank","noopener");
+  let copied=false;
+  try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);copied=true}
+   else{
+    const field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+    copied=document.execCommand("copy");field.remove();
+   }
+  }catch(error){copied=false}
+  const description=document.getElementById("ubisoft-modal-description");
+  if(copied){
+   description.textContent="Username copied! Ubisoft has opened in a new tab.";
+   copyButton.textContent="Copied!";
+   setTimeout(()=>{copyButton.textContent="Copy username";description.textContent="Copy my username, then Ubisoft will open in a new tab.";close()},900);
+  }else{
+   if(ubisoftTab)ubisoftTab.close();
+   description.textContent="Couldn't copy automatically. Please try again or copy the username above.";
+   copyButton.textContent="Try again";
+  }
+ });
 })();
 </script>
 
