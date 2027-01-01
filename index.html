@@ -515,13 +515,20 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
     <div class="contacts-heading">
       <span class="contacts-eyebrow">LET'S CONNECT</span>
       <h1>Contacts</h1>
-      <p>Have something to say? You can reach me on Discord.</p>
+      <p>Have something to say? You can reach me through Discord or email.</p>
     </div>
-    <a class="contact-link" href="https://discord.com/users/1209411379178635345" target="_blank" rel="noopener noreferrer" aria-label="Contact Kzz on Discord">
-      <span class="contact-icon" aria-hidden="true">✦</span>
-      <span class="contact-copy"><strong>Discord</strong><small>@kzzlolz · Send me a message</small></span>
-      <span class="contact-arrow" aria-hidden="true">↗</span>
-    </a>
+    <div class="contact-methods">
+      <a class="contact-link" href="https://discord.com/users/1209411379178635345" target="_blank" rel="noopener noreferrer" aria-label="Contact Kzz on Discord">
+        <span class="contact-icon" aria-hidden="true">✦</span>
+        <span class="contact-copy"><strong>Discord</strong><small>@kzzlolz · Send me a message</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="mailto:kzz@kzzlolz.love" aria-label="Email Kzz at kzz@kzzlolz.love">
+        <span class="contact-icon" aria-hidden="true">✉</span>
+        <span class="contact-copy"><strong>Email</strong><small>kzz@kzzlolz.love · Incoming mail</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1415,7 +1422,7 @@ body #site-home .home-hero h1 span{
 #site-contacts .contacts-eyebrow{display:inline-block;margin-bottom:15px;color:#e8b7ca;font:500 9px/1.5 var(--mono);letter-spacing:.22em}
 #site-contacts .contacts-heading h1{margin:0 0 14px!important;color:#fff0f5!important;font:700 clamp(38px,6vw,58px)/1.05 var(--sans)!important;letter-spacing:-.06em!important;-webkit-text-fill-color:#fff0f5!important;-webkit-text-stroke:0!important;filter:none!important}
 #site-contacts .contacts-heading p{margin:0;color:#c9b9c5;font-size:13px;line-height:1.8}
-#site-contacts .contact-link{display:flex;align-items:center;gap:15px;width:min(100%,430px);margin:0 auto;padding:17px 19px;border:1px solid #f2a6b83d;border-radius:16px;background:linear-gradient(120deg,#f2a6b812,#c9a7f20b);color:#fff0f5;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+#site-contacts .contact-methods{display:grid;gap:12px;width:min(100%,430px);margin:0 auto}\n#site-contacts .contact-link{width:100%;display:flex;align-items:center;gap:15px;width:min(100%,430px);margin:0 auto;padding:17px 19px;border:1px solid #f2a6b83d;border-radius:16px;background:linear-gradient(120deg,#f2a6b812,#c9a7f20b);color:#fff0f5;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
 #site-contacts .contact-link:hover,#site-contacts .contact-link:focus-visible{transform:translateY(-3px);border-color:#f2a6b899;background:#f2a6b81c;outline:none}
 #site-contacts .contact-icon{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border:1px solid #f2a6b84a;border-radius:12px;color:#f2a6c8;background:#f2a6b814;font-size:18px}
 #site-contacts .contact-copy{display:grid;gap:4px;min-width:0;text-align:left}
