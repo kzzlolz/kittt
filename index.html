@@ -513,7 +513,6 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 <section class="site-view" id="site-contacts">
   <div class="site-card contacts-card">
     <div class="contacts-heading">
-      <span class="contacts-eyebrow">LET'S CONNECT</span>
       <h1>Contacts</h1>
       <p>Have something to say? You can reach me through Discord or email.</p>
     </div>
@@ -1419,17 +1418,17 @@ body #site-home .home-hero h1 span{
 <style id="contacts-tab-style">
 #site-contacts .contacts-card{max-width:680px;margin-inline:auto;padding:clamp(25px,5vw,44px)!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #site-contacts .contacts-heading{text-align:center;margin:0 auto 34px;max-width:500px}
-#site-contacts .contacts-eyebrow{display:inline-block;margin-bottom:15px;color:#e8b7ca;font:500 9px/1.5 var(--mono);letter-spacing:.22em}
 #site-contacts .contacts-heading h1{margin:0 0 14px!important;color:#fff0f5!important;font:700 clamp(38px,6vw,58px)/1.05 var(--sans)!important;letter-spacing:-.06em!important;-webkit-text-fill-color:#fff0f5!important;-webkit-text-stroke:0!important;filter:none!important}
 #site-contacts .contacts-heading p{margin:0;color:#c9b9c5;font-size:13px;line-height:1.8}
-#site-contacts .contact-methods{display:grid;gap:12px;width:min(100%,430px);margin:0 auto}\n#site-contacts .contact-link{width:100%;display:flex;align-items:center;gap:15px;width:min(100%,430px);margin:0 auto;padding:17px 19px;border:1px solid #f2a6b83d;border-radius:16px;background:linear-gradient(120deg,#f2a6b812,#c9a7f20b);color:#fff0f5;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
-#site-contacts .contact-link:hover,#site-contacts .contact-link:focus-visible{transform:translateY(-3px);border-color:#f2a6b899;background:#f2a6b81c;outline:none}
-#site-contacts .contact-icon{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border:1px solid #f2a6b84a;border-radius:12px;color:#f2a6c8;background:#f2a6b814;font-size:18px}
-#site-contacts .contact-copy{display:grid;gap:4px;min-width:0;text-align:left}
-#site-contacts .contact-copy strong{font-size:13px;font-weight:600}
-#site-contacts .contact-copy small{color:#c9b9c5;font-size:11px}
-#site-contacts .contact-arrow{margin-left:auto;color:#f2a6c8;font-size:19px}
-@media(max-width:680px){#site-contacts .contacts-card{padding:24px 12px!important}#site-contacts .contacts-heading{margin-bottom:25px}}
+#site-contacts .contact-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(100%,560px);margin:0 auto}
+#site-contacts .contact-link{box-sizing:border-box;min-width:0;min-height:112px;display:flex;align-items:center;gap:14px;padding:20px;border:1px solid #f2a6b84d;border-radius:18px;background:linear-gradient(135deg,#f2a6b81c,#c9a7f214 58%,#ffffff08);color:#fff0f5;text-decoration:none;box-shadow:0 14px 34px #0002,inset 0 1px #ffffff0b;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+#site-contacts .contact-link:hover,#site-contacts .contact-link:focus-visible{transform:translateY(-4px);border-color:#f2a6b8a6;background:linear-gradient(135deg,#f2a6b82b,#c9a7f21c);box-shadow:0 18px 40px #0003;outline:none}
+#site-contacts .contact-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #f2a6b85c;border-radius:13px;color:#f2a6c8;background:#f2a6b81c;font-size:19px}
+#site-contacts .contact-copy{display:grid;gap:5px;min-width:0;text-align:left}
+#site-contacts .contact-copy strong{color:#fff0f5;font-size:14px;font-weight:600}
+#site-contacts .contact-copy small{color:#c9b9c5;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#site-contacts .contact-arrow{margin-left:auto;align-self:flex-start;color:#f2a6c8;font-size:19px}
+@media(max-width:600px){#site-contacts .contacts-card{padding:24px 12px!important}#site-contacts .contacts-heading{margin-bottom:25px}#site-contacts .contact-methods{grid-template-columns:1fr;gap:12px}#site-contacts .contact-link{min-height:88px;padding:16px}}
 </style>
 
 </body>
