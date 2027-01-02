@@ -1676,5 +1676,65 @@ body #site-home .home-hero h1 span{
 })();
 </script>
 
+
+<style id="nav-final-repair">
+/* Authoritative navigation layout: override older experimental nav rules. */
+#site-nav{
+  position:fixed!important;
+  top:14px!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:10000!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(3px,1vw,9px)!important;
+  width:max-content!important;
+  max-width:calc(100vw - 24px)!important;
+  margin:0!important;
+  padding:7px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  white-space:nowrap!important;
+  border:1px solid rgba(242,166,184,.28)!important;
+  border-radius:18px!important;
+  background:rgba(22,10,20,.88)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.28)!important;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+#site-nav::-webkit-scrollbar{display:none}
+#site-nav button{
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  padding:9px 12px!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  color:#d8c8d6!important;
+  font:500 11px/1.2 var(--sans)!important;
+  cursor:pointer;
+}
+#site-nav button:hover,
+#site-nav button:focus-visible{
+  background:rgba(242,166,184,.13)!important;
+  color:#fff0f5!important;
+  outline:none;
+}
+#site-nav button:focus-visible{box-shadow:0 0 0 2px rgba(242,166,184,.55)}
+@media(max-width:680px){
+  #site-nav{top:9px!important;gap:2px!important;padding:5px!important}
+  #site-nav button{padding:9px 8px!important;font-size:10px!important}
+}
+</style>
+
 </body>
 </html>
