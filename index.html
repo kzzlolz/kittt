@@ -1589,7 +1589,7 @@ body #site-home .home-hero h1 span{
 </style>
 
 <style id="discord-presence-styles">
-#discord-presence.discord-presence-card{width:min(460px,calc(100% - 24px));margin:16px auto 0;padding:16px 18px;border:1px solid rgba(242,166,184,.2);border-radius:17px;background:rgba(16,12,27,.52);box-sizing:border-box;color:#f8eaf1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#discord-presence.discord-presence-card{width:min(460px,calc(100% - 24px));min-height:146px;margin:16px auto 0;padding:16px 18px;border:1px solid rgba(242,166,184,.2);border-radius:17px;background:rgba(16,12,27,.52);box-sizing:border-box;color:#f8eaf1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);contain:layout paint;overflow:hidden;}
 #discord-presence .presence-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 #discord-presence .presence-heading-label{font:9px var(--mono);letter-spacing:.16em;color:#e6a8c4}
 #discord-presence .presence-status{display:inline-flex;align-items:center;gap:7px;color:#cbbdca;font:10px var(--mono);text-transform:uppercase}
@@ -1633,7 +1633,7 @@ body #site-home .home-hero h1 span{
     $("presence-status-text").textContent = statusNames[status] || "Offline";
     $("presence-status-dot").dataset.status = status;
     $("presence-name").textContent = data.user?.name || "Kzz";
-    if (data.user?.avatar) $("presence-avatar").src = data.user.avatar;
+    if (data.user?.avatar && $("presence-avatar").src !== data.user.avatar) $("presence-avatar").src = data.user.avatar;
     const activities = data.activities || [];
     const spotify = activities.find(item => item.type === "spotify");
     const activity = activities.find(item => item.type !== "spotify");
@@ -1649,7 +1649,7 @@ body #site-home .home-hero h1 span{
       }
       const art = activity.image || activity.small_image;
       $("presence-art").hidden = !art;
-      if (art) $("presence-art").src = art;
+      if (art && $("presence-art").src !== art) $("presence-art").src = art;
     } else {
       $("presence-details").textContent = "";
       $("presence-art").hidden = true;
