@@ -441,7 +441,7 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-<button type="button" data-scroll="site-home">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-contacts">Contacts</button><button type="button" data-scroll="site-projects">Projects</button>
+<button type="button" data-scroll="site-home">Home</button><button type="button" data-scroll="site-profile">Profile</button><button type="button" data-scroll="site-about">About Me</button><button type="button" data-scroll="site-contacts">Contacts</button><button type="button" data-scroll="site-projects">Projects</button>
 </nav>
 
 <section class="site-view active" id="site-home"><div class="site-card home-hero"><div><p class="eyebrow">My Personal Profile &lt;3</p><h1>Hey there!<br><span>I'm Kzz</span></h1><p>A fussy kitten who loves playing (and sleeping) :3</p></div></div></section>
@@ -509,6 +509,21 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 </aside>
 </div></section>
 
+
+<section class="site-view" id="site-about">
+  <div class="site-card about-card">
+    <div class="about-heading">
+      <p class="about-eyebrow">A little more about me</p>
+      <h1>About Me</h1>
+      <p class="about-intro">Hey! I'm Kzz — a fussy kitten who loves playing, sleeping, and making things on the internet.</p>
+    </div>
+    <div class="about-grid">
+      <article><span class="about-kicker">01 / CREATIVE SIDE</span><h2>Making things</h2><p>I enjoy building little projects, experimenting with ideas, and turning random thoughts into something real.</p></article>
+      <article><span class="about-kicker">02 / LITTLE JOYS</span><h2>Collecting moments</h2><p>I'm here for the small things, fun games, cozy breaks, and the moments worth keeping.</p></article>
+      <article><span class="about-kicker">03 / ALWAYS LEARNING</span><h2>Figuring it out</h2><p>I'm still learning as I go, trying new things, improving my projects, and seeing where each idea takes me.</p></article>
+    </div>
+  </div>
+</section>
 
 <section class="site-view" id="site-contacts">
   <div class="site-card contacts-card">
@@ -1431,6 +1446,22 @@ body #site-home .home-hero h1 span{
 @media(max-width:600px){#site-contacts .contacts-card{padding:24px 12px!important}#site-contacts .contacts-heading{margin-bottom:25px}#site-contacts .contact-methods{grid-template-columns:1fr;gap:12px}#site-contacts .contact-link{min-height:88px;padding:16px}}
 
 #site-contacts .contact-icon svg{display:block;width:21px;height:21px;fill:currentColor}
+</style>
+
+
+<style id="about-me-section-style">
+#site-about .about-card{max-width:760px;margin-inline:auto;padding:clamp(25px,5vw,44px)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#site-about .about-heading{max-width:590px;margin:0 auto 28px;text-align:center}
+#site-about .about-eyebrow{margin:0 0 13px;color:#e6a8c4;font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+#site-about .about-heading h1{margin:0 0 17px!important;color:#fff0f5!important;font:700 clamp(38px,6vw,58px)/1.05 var(--sans)!important;letter-spacing:-.06em!important;-webkit-text-fill-color:#fff0f5!important;-webkit-text-stroke:0!important;filter:none!important}
+#site-about .about-intro{max-width:500px;margin:0 auto!important;color:#c9b9c5;font-size:13px;line-height:1.9}
+#site-about .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#site-about .about-grid article{min-width:0;padding:21px 18px;border:1px solid #f2a6b83d;border-radius:15px;background:linear-gradient(145deg,#f2a6b812,#c9a7f20b);transition:transform .2s ease,border-color .2s ease}
+#site-about .about-grid article:hover{transform:translateY(-3px);border-color:#f2a6b87a}
+#site-about .about-kicker{color:#e6a8c4;font:9px var(--mono);letter-spacing:.1em}
+#site-about .about-grid h2{margin:14px 0 8px;color:#f7d8e5;font:600 19px/1.2 var(--serif)}
+#site-about .about-grid p{margin:0;color:#c9b9c5;font-size:12px;line-height:1.8}
+@media(max-width:650px){#site-about .about-card{padding:24px 12px!important}#site-about .about-grid{grid-template-columns:1fr}#site-about .about-grid article{padding:18px}}
 </style>
 
 </body>
