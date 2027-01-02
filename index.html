@@ -1678,32 +1678,46 @@ body #site-home .home-hero h1 span{
 
 
 <style id="nav-final-repair">
-/* Navbar belongs to normal document flow and scrolls away with the page. */
-#site-nav{
-  position:relative!important;
+/* Keep the nav at the top of the document, but let it scroll naturally. */
+body #site-nav,
+body #site-nav.nav-hidden{
+  position:static!important;
+  inset:auto!important;
   top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
-  transform:none!important;z-index:10!important;
-  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+  transform:none!important;
+  z-index:10!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:center!important;
   gap:clamp(14px,2.5vw,28px)!important;
-  width:max-content!important;max-width:calc(100vw - 24px)!important;
-  margin:0 auto!important;padding:14px 12px!important;
-  overflow:visible!important;white-space:normal!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  width:max-content!important;
+  max-width:calc(100vw - 24px)!important;
+  margin:0 auto!important;
+  padding:14px 12px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  transition:none!important;
 }
-#site-nav button{
-  flex:0 0 auto!important;min-width:max-content!important;padding:9px 12px!important;
-  border:0!important;border-radius:12px!important;background:transparent!important;
-  color:#d8c8d6!important;font:500 11px/1.2 var(--sans)!important;cursor:pointer;
+body #site-nav button{
+  flex:0 0 auto!important;min-width:max-content!important;
+  padding:9px 12px!important;border:0!important;border-radius:12px!important;
+  background:transparent!important;color:#d8c8d6!important;
+  font:500 11px/1.2 var(--sans)!important;cursor:pointer;
 }
-#site-nav button:hover,#site-nav button:focus-visible{
+body #site-nav button:hover,
+body #site-nav button:focus-visible{
   background:rgba(242,166,184,.13)!important;color:#fff0f5!important;outline:none;
 }
-#site-nav button:focus-visible{box-shadow:0 0 0 2px rgba(242,166,184,.55)}
+body #site-nav button:focus-visible{box-shadow:0 0 0 2px rgba(242,166,184,.55)}
 @media(max-width:680px){
-  #site-nav{gap:10px!important;padding:12px 6px!important}
-  #site-nav button{padding:9px 8px!important;font-size:10px!important}
+  body #site-nav{gap:10px!important;padding:12px 6px!important}
+  body #site-nav button{padding:9px 8px!important;font-size:10px!important}
 }
 </style>
 
