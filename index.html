@@ -1545,9 +1545,7 @@ body #site-home .home-hero h1 span{
  if(!record||!deck||!toggle)return;
  let playing=false;
  const start=()=>{
-   if(window.spotifyController){window.spotifyController.togglePlay();playing=!playing}
-   deck.classList.add("is-playing");
-   status.textContent="KITT'S LOUNGE RADIO";
+   toggle.click();
  };
  record.addEventListener("dragstart",event=>{
    event.dataTransfer.setData("text/plain","kitts-lounge-radio");
