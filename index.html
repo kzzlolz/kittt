@@ -1468,9 +1468,27 @@ body #site-home .home-hero h1 span{
 
 
 <style id="spotify-separated-from-profile">
-#site-profile .profile-music-wrap{width:min(100%,460px);margin:22px auto 0}
-#site-profile .profile-music-wrap .music{width:100%;box-sizing:border-box;margin:0}
-@media(max-width:780px){#site-profile .profile-music-wrap{width:min(100%,460px);margin:18px auto 0;padding-inline:12px}}
+#site-profile > .profile-music-wrap{
+  display:grid!important;
+  grid-template-columns:minmax(0,460px);
+  justify-content:center!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:22px auto 0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+#site-profile > .profile-music-wrap .music{
+  width:100%!important;
+  max-width:460px!important;
+  min-width:0!important;
+  margin:0!important;
+  justify-self:center!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:780px){
+  #site-profile > .profile-music-wrap{margin:18px auto 0!important;padding-inline:12px!important}
+}
 </style>
 </body>
 </html>
