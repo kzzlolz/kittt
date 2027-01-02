@@ -574,6 +574,25 @@ body .site-view{
     <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
     <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
   </section></div>
+
+<section class="discord-presence-card" id="discord-presence" aria-live="polite" aria-label="Discord presence">
+  <div class="presence-heading">
+    <span class="presence-heading-label">DISCORD PRESENCE</span>
+    <span class="presence-status"><i id="presence-status-dot"></i><span id="presence-status-text">Connecting…</span></span>
+  </div>
+  <div class="presence-main">
+    <img id="presence-avatar" class="presence-avatar" src="./f0bdbc32629d29b2802d8f1c5867d469.jpg" alt="Kzz's Discord avatar">
+    <div class="presence-copy">
+      <strong id="presence-name">Kzz</strong>
+      <span id="presence-activity">Checking Discord activity…</span>
+      <span id="presence-details"></span>
+    </div>
+    <img id="presence-art" class="presence-art" alt="" hidden>
+  </div>
+  <a class="presence-spotify" id="presence-spotify" href="https://open.spotify.com/user/315jqfwhxu7is2i27z2ortr7r57q" target="_blank" rel="noopener noreferrer" hidden>
+    <span>♫</span><span><strong id="presence-track"></strong><small id="presence-artist"></small></span><span class="presence-open">OPEN SPOTIFY ↗</span>
+  </a>
+</section>
 </section>
 
 
@@ -1568,5 +1587,90 @@ body #site-home .home-hero h1 span{
   #site-profile > .profile-music-wrap{margin:18px auto 0!important;padding-inline:12px!important}
 }
 </style>
+
+<style id="discord-presence-styles">
+#discord-presence.discord-presence-card{width:min(460px,calc(100% - 24px));margin:16px auto 0;padding:16px 18px;border:1px solid rgba(242,166,184,.2);border-radius:17px;background:rgba(16,12,27,.52);box-sizing:border-box;color:#f8eaf1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#discord-presence .presence-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#discord-presence .presence-heading-label{font:9px var(--mono);letter-spacing:.16em;color:#e6a8c4}
+#discord-presence .presence-status{display:inline-flex;align-items:center;gap:7px;color:#cbbdca;font:10px var(--mono);text-transform:uppercase}
+#discord-presence .presence-status i{width:7px;height:7px;border-radius:50%;background:#888;box-shadow:0 0 9px currentColor}
+#discord-presence .presence-status i[data-status="online"]{background:#43c982;color:#43c982}
+#discord-presence .presence-status i[data-status="idle"]{background:#e8b84e;color:#e8b84e}
+#discord-presence .presence-status i[data-status="dnd"]{background:#ed6574;color:#ed6574}
+#discord-presence .presence-main{display:flex;align-items:center;gap:12px;min-width:0}
+#discord-presence .presence-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid rgba(242,166,184,.3);flex:none}
+#discord-presence .presence-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#discord-presence .presence-copy strong{font-size:13px;color:#fff0f5}
+#discord-presence .presence-copy span{font-size:11px;line-height:1.5;color:#cbbdca;overflow-wrap:anywhere}
+#discord-presence .presence-copy #presence-details{color:#9f91a2}
+#discord-presence .presence-art{width:48px;height:48px;object-fit:cover;border-radius:9px;flex:none}
+#discord-presence .presence-spotify{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(242,166,184,.13);color:inherit;text-decoration:none}
+#discord-presence .presence-spotify>span:first-child{font-size:21px;color:#8dd6a5}
+#discord-presence .presence-spotify>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#discord-presence .presence-spotify strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#discord-presence .presence-spotify small{font-size:10px;color:#bcaebe;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#discord-presence .presence-open{font:8px var(--mono);letter-spacing:.08em;color:#bcaebe;white-space:nowrap}
+@media(max-width:520px){#discord-presence.discord-presence-card{margin-top:14px;padding:14px}#discord-presence .presence-open{display:none!important}}
+</style>
+<script id="discord-presence-client">
+(() => {
+  // Set this to the public URL assigned to Kira's hosting service.
+  const PRESENCE_API_URL = "";
+  const root = document.getElementById("discord-presence");
+  if (!root) return;
+  const $ = id => document.getElementById(id);
+  const statusNames = {online:"Online", idle:"Idle", dnd:"Do Not Disturb", offline:"Offline", invisible:"Offline"};
+  function showUnavailable(message) {
+    $("presence-status-text").textContent = message;
+    $("presence-activity").textContent = "Presence data is currently unavailable.";
+    $("presence-details").textContent = "";
+    $("presence-spotify").hidden = true;
+    $("presence-art").hidden = true;
+  }
+  function render(data) {
+    if (!data || !data.available) { showUnavailable("Unavailable"); return; }
+    const status = data.status || "offline";
+    $("presence-status-text").textContent = statusNames[status] || "Offline";
+    $("presence-status-dot").dataset.status = status;
+    $("presence-name").textContent = data.user?.name || "Kzz";
+    if (data.user?.avatar) $("presence-avatar").src = data.user.avatar;
+    const activities = data.activities || [];
+    const spotify = activities.find(item => item.type === "spotify");
+    const activity = activities.find(item => item.type !== "spotify");
+    let label = "Not doing anything right now";
+    if (activity) {
+      const types = {playing:"Playing", streaming:"Streaming", listening:"Listening", watching:"Watching", competing:"Competing", custom:""};
+      label = ((types[activity.type] ?? "") + " " + (activity.name || "")).trim() || activity.details || "Active on Discord";
+      $("presence-details").textContent = [activity.details, activity.state].filter(Boolean).join(" · ");
+      const art = activity.image || activity.small_image;
+      $("presence-art").hidden = !art;
+      if (art) $("presence-art").src = art;
+    } else {
+      $("presence-details").textContent = "";
+      $("presence-art").hidden = true;
+    }
+    $("presence-activity").textContent = label;
+    $("presence-spotify").hidden = !spotify;
+    if (spotify) {
+      $("presence-track").textContent = spotify.name || "Listening on Spotify";
+      $("presence-artist").textContent = spotify.artist || "";
+      if (spotify.track_id) $("presence-spotify").href = "https://open.spotify.com/track/" + encodeURIComponent(spotify.track_id);
+    }
+  }
+  async function refresh() {
+    if (!PRESENCE_API_URL) { showUnavailable("Setup needed"); return; }
+    try {
+      const response = await fetch(PRESENCE_API_URL, {cache:"no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      render(await response.json());
+    } catch (error) {
+      showUnavailable("Connection error");
+    }
+  }
+  refresh();
+  window.setInterval(refresh, 30000);
+})();
+</script>
+
 </body>
 </html>
