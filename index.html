@@ -468,22 +468,7 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
     <p>Just your catgirl living her life &gt;&lt;</p>
     <p>I love my brother so much</p>
   </div>
-  <section class="music" aria-label="Music player">
-    <div class="music-track">
-      <strong id="track-title"></strong>
-      <span id="track-artist"></span>
-    </div>
-    <div class="music-progress">
-      <span id="track-current">0:00</span>
-      <input id="track-seek" type="range" min="0" max="100" value="0" aria-label="Seek through track">
-      <span id="track-duration">0:00</span>
-    </div>
-    <div class="music-controls">
-      <button type="button" id="track-toggle" aria-label="Play or pause">▶</button>
-    </div>
-    <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
-    <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
-  </section>
+
   
 </main>
 <aside class="world-clock-panel side-panel" id="clock-panel" aria-label="World clock">
@@ -507,7 +492,24 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
   <datalist id="location-list"></datalist>
   <span class="clock-date" id="location-hint" aria-live="polite">Search cities worldwide.</span>
 </aside>
-</div></section>
+</div>
+<div class="profile-music-wrap">  <section class="music" aria-label="Music player">
+    <div class="music-track">
+      <strong id="track-title"></strong>
+      <span id="track-artist"></span>
+    </div>
+    <div class="music-progress">
+      <span id="track-current">0:00</span>
+      <input id="track-seek" type="range" min="0" max="100" value="0" aria-label="Seek through track">
+      <span id="track-duration">0:00</span>
+    </div>
+    <div class="music-controls">
+      <button type="button" id="track-toggle" aria-label="Play or pause">▶</button>
+    </div>
+    <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
+    <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
+  </section></div>
+</section>
 
 
 <section class="site-view" id="site-about">
@@ -1464,5 +1466,11 @@ body #site-home .home-hero h1 span{
 @media(max-width:650px){#site-about .about-card{padding:24px 12px!important}#site-about .about-grid{grid-template-columns:1fr}#site-about .about-grid article{padding:18px}}
 </style>
 
+
+<style id="spotify-separated-from-profile">
+#site-profile .profile-music-wrap{width:min(100%,460px);margin:22px auto 0}
+#site-profile .profile-music-wrap .music{width:100%;box-sizing:border-box;margin:0}
+@media(max-width:780px){#site-profile .profile-music-wrap{width:min(100%,460px);margin:18px auto 0;padding-inline:12px}}
+</style>
 </body>
 </html>
