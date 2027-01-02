@@ -581,7 +581,7 @@ body .site-view{
     <span class="presence-status"><i id="presence-status-dot"></i><span id="presence-status-text">Connecting…</span></span>
   </div>
   <div class="presence-main">
-    <img id="presence-avatar" class="presence-avatar" src="./f0bdbc32629d29b2802d8f1c5867d469.jpg" alt="Kzz's Discord avatar">
+    <img id="presence-avatar" class="presence-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Default Discord avatar">
     <div class="presence-copy">
       <strong id="presence-name">Kzz</strong>
       <span id="presence-activity">Checking Discord activity…</span>
@@ -1632,8 +1632,7 @@ body #site-home .home-hero h1 span{
     const status = data.status || "offline";
     $("presence-status-text").textContent = statusNames[status] || "Offline";
     $("presence-status-dot").dataset.status = status;
-    $("presence-name").textContent = data.user?.name || "Kzz";
-    if (data.user?.avatar && $("presence-avatar").src !== data.user.avatar) $("presence-avatar").src = data.user.avatar;
+    $("presence-name").textContent = "Kzz";
     const activities = data.activities || [];
     const spotify = activities.find(item => item.type === "spotify");
     const activity = activities.find(item => item.type !== "spotify");
