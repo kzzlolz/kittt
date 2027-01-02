@@ -438,6 +438,42 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 }
 </style>
 
+
+<style id="about-text-centering-fix">
+/* Keep the About Me heading and every floating text line centered,
+   regardless of earlier section/card alignment rules. */
+body #site-about{
+  text-align:center!important;
+}
+body #site-about .about-heading{
+  width:100%!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+body #site-about .about-heading h1{
+  display:block!important;
+  width:100%!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+body #site-about .about-floating{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(680px,calc(100% - 36px))!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+body #site-about .about-floating h2,
+body #site-about .about-floating p{
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+</style>
+
 </head>
 <body>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
