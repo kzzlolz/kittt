@@ -513,19 +513,17 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
 
 
 <section class="site-view" id="site-about">
-  <div class="site-card about-card">
-    <div class="about-heading">
-      <h1>About Me</h1>
-    </div>
-    <div class="about-big-container">
-      <h2>Hi, I'm Kzz</h2>
-      <p>Some may know me as Kit, Kat, Katzz, or Kitz. I do lots of stuff whenever I'm free :O</p>
-      <p>🌍 18 years of living on Earth :O</p>
-      <p>🐈 I own 7 cats/kittens :3</p>
-      <p>兄 I have a lovely older brother (I beat him up sometimes XD)</p>
-      <p>☁ Born without vocals &amp; diagnosed with asthma</p>
-      <p>✧ cisgender + aroace</p>
-    </div>
+  <div class="about-heading">
+    <h1>About Me</h1>
+  </div>
+  <div class="about-floating">
+    <h2>Hi, I'm Kzz</h2>
+    <p>Some may know me as Kit, Kat, Katzz, or Kitz. I do lots of stuff whenever I'm free :O</p>
+    <p>🌍 18 years of living on Earth :O</p>
+    <p>🐈 I own 7 cats/kittens :3</p>
+    <p>兄 I have a lovely older brother (I beat him up sometimes XD)</p>
+    <p>☁ Born without vocals &amp; diagnosed with asthma</p>
+    <p>✧ cisgender + aroace</p>
   </div>
 </section>
 
@@ -1491,6 +1489,12 @@ body #site-home .home-hero h1 span{
 @media(max-width:650px){#site-about .about-card{width:calc(100% - 20px);padding:18px 12px!important;border-radius:20px!important}#site-about .about-big-container{padding:18px 13px}#site-about .about-details-grid{grid-template-columns:1fr}#site-about .about-detail-wide{grid-column:auto}}
 </style>
 
+<style id="about-floating-text">
+#site-about .about-heading{max-width:760px;margin:0 auto 34px;text-align:center}
+#site-about .about-floating{width:min(680px,calc(100% - 36px));margin:0 auto;text-align:center}
+#site-about .about-floating h2{margin:0 0 18px;color:#fff0f5;font:600 clamp(27px,4vw,38px)/1.2 var(--serif)}
+#site-about .about-floating p{margin:0 0 17px;color:#d4c4d0;font-size:13px;line-height:1.9}
+</style>
 <style id="spotify-separated-from-profile">
 #site-profile > .profile-music-wrap{
   display:grid!important;
