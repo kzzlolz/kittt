@@ -589,9 +589,9 @@ body .site-view{
     </div>
     <img id="presence-art" class="presence-art" alt="" hidden>
   </div>
-  <a class="presence-spotify" id="presence-spotify" href="https://open.spotify.com/user/315jqfwhxu7is2i27z2ortr7r57q" target="_blank" rel="noopener noreferrer" hidden>
-    <span>♫</span><span><strong id="presence-track"></strong><small id="presence-artist"></small></span><span class="presence-open">OPEN SPOTIFY ↗</span>
-  </a>
+  <div class="presence-spotify" id="presence-spotify" hidden>
+    <span>♫</span><span><strong id="presence-track"></strong><small id="presence-artist"></small></span>
+  </div>
 </section>
 </section>
 
@@ -1640,8 +1640,13 @@ body #site-home .home-hero h1 span{
     let label = "Not doing anything right now";
     if (activity) {
       const types = {playing:"Playing", streaming:"Streaming", listening:"Listening", watching:"Watching", competing:"Competing", custom:""};
-      label = ((types[activity.type] ?? "") + " " + (activity.name || "")).trim() || activity.details || "Active on Discord";
-      $("presence-details").textContent = [activity.details, activity.state].filter(Boolean).join(" · ");
+      if (activity.type === "custom") {
+        label = activity.state || activity.name || "Custom status";
+        $("presence-details").textContent = "";
+      } else {
+        label = ((types[activity.type] ?? "") + " " + (activity.name || "")).trim() || activity.details || "Active on Discord";
+        $("presence-details").textContent = [activity.details, activity.state].filter(Boolean).join(" · ");
+      }
       const art = activity.image || activity.small_image;
       $("presence-art").hidden = !art;
       if (art) $("presence-art").src = art;
@@ -1654,7 +1659,6 @@ body #site-home .home-hero h1 span{
     if (spotify) {
       $("presence-track").textContent = spotify.name || "Listening on Spotify";
       $("presence-artist").textContent = spotify.artist || "";
-      if (spotify.track_id) $("presence-spotify").href = "https://open.spotify.com/track/" + encodeURIComponent(spotify.track_id);
     }
   }
   async function refresh() {
