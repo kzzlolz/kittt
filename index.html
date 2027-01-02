@@ -493,42 +493,22 @@ body:before{opacity:.12!important;background-size:54px 54px!important}
   <span class="clock-date" id="location-hint" aria-live="polite">Search cities worldwide.</span>
 </aside>
 </div>
-<div class="profile-music-wrap">
-  <section class="vinyl-station" aria-label="Kitt's Lounge Radio vinyl player">
-    <div class="vinyl-heading">
-      <span class="vinyl-eyebrow">KITT'S LOUNGE RADIO</span>
-      <p>Pick up the record and drop it on the turntable.</p>
+<div class="profile-music-wrap">  <section class="music" aria-label="Music player">
+    <div class="music-track">
+      <strong id="track-title"></strong>
+      <span id="track-artist"></span>
     </div>
-    <div class="vinyl-stage">
-      <div class="vinyl-shelf">
-        <div class="vinyl-record" id="playlist-record" draggable="true" role="button" tabindex="0" aria-label="Drag Kitt's Lounge Radio record onto the turntable">
-          <span class="vinyl-label"><span>♫</span><small>KITT'S<br>LOUNGE</small></span>
-        </div>
-        <span class="vinyl-record-caption">Kitt's Lounge Radio</span>
-        <span class="vinyl-drag-hint">DRAG ME ↗</span>
-      </div>
-      <div class="turntable" id="turntable-drop" aria-label="Drop the record here to play">
-        <div class="turntable-platter"><div class="platter-grooves"></div><div class="platter-center"></div></div>
-        <div class="turntable-arm"><span></span></div>
-        <div class="turntable-status" id="turntable-status">DROP RECORD TO PLAY</div>
-      </div>
+    <div class="music-progress">
+      <span id="track-current">0:00</span>
+      <input id="track-seek" type="range" min="0" max="100" value="0" aria-label="Seek through track">
+      <span id="track-duration">0:00</span>
     </div>
-    <div class="vinyl-now-playing">
-      <div class="music-track"><strong id="track-title">Kitt's Lounge Radio</strong><span id="track-artist">Choose a song in the Spotify playlist below</span></div>
-      <div class="music-progress">
-        <span id="track-current">0:00</span>
-        <input id="track-seek" type="range" min="0" max="100" value="0" aria-label="Seek through track">
-        <span id="track-duration">0:00</span>
-      </div>
-      <div class="music-controls"><button type="button" id="track-toggle" aria-label="Play or pause">▶</button></div>
+    <div class="music-controls">
+      <button type="button" id="track-toggle" aria-label="Play or pause">▶</button>
     </div>
-    <div class="vinyl-spotify">
-      <div class="vinyl-spotify-label">THE PLAYLIST · PICK ANY TRACK</div>
-      <div id="spotify-player" class="spotify-player-frame"></div>
-    </div>
-    <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">OPEN PLAYLIST IN SPOTIFY ↗</a>
-  </section>
-</div>
+    <a class="music-attribution" id="spotify-attribution" href="https://open.spotify.com/playlist/0KAuGGU4dEOi0QLP8rUrJJ" target="_blank" rel="noopener noreferrer">♫ LISTENING ON SPOTIFY</a>
+    <div id="spotify-player" class="spotify-hidden" aria-hidden="true"></div>
+  </section></div>
 </section>
 
 
@@ -642,8 +622,8 @@ window.onSpotifyIframeApiReady = (IFrameAPI) => {
   const element = document.getElementById("spotify-player");
   const options = {
     uri: "spotify:playlist:0KAuGGU4dEOi0QLP8rUrJJ",
-    width: "100%",
-    height: "352"
+    width: "1",
+    height: "1"
   };
 
   IFrameAPI.createController(element, options, (controller) => {
@@ -1492,80 +1472,5 @@ body #site-home .home-hero h1 span{
 #site-profile .profile-music-wrap .music{width:100%;box-sizing:border-box;margin:0}
 @media(max-width:780px){#site-profile .profile-music-wrap{width:min(100%,460px);margin:18px auto 0;padding-inline:12px}}
 </style>
-
-<style id="vinyl-turntable-player">
-#site-profile .profile-music-wrap{width:min(100%,720px)!important;margin:30px auto 0!important;padding:0 12px}
-#site-profile .vinyl-station{position:relative;overflow:hidden;padding:clamp(18px,3vw,28px);border:1px solid #f2a6b84d;border-radius:24px;background:radial-gradient(ellipse at 15% 0%,#f2a6b81c,transparent 45%),linear-gradient(145deg,#24121f,#130d18 78%);box-shadow:0 24px 70px #0006;color:#fff0f5}
-#site-profile .vinyl-heading{text-align:center;margin-bottom:20px}
-#site-profile .vinyl-eyebrow{color:#f2a6b8;font:10px var(--mono);letter-spacing:.2em}
-#site-profile .vinyl-heading p{margin:8px 0 0;color:#c9b9c5;font-size:12px}
-#site-profile .vinyl-stage{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:18px;align-items:center}
-#site-profile .vinyl-shelf{display:grid;justify-items:center;gap:9px}
-#site-profile .vinyl-record{width:min(100%,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:pan-y;background:repeating-radial-gradient(circle at center,#17141c 0 3px,#38303a 3.5px 4px,#17141c 4.5px 7px);border:1px solid #ffffff26;box-shadow:0 12px 30px #0008,inset 0 0 0 8px #ffffff08;transition:transform .2s,filter .2s}
-#site-profile .vinyl-record:before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#f6c4d8,#bd83b4 55%,#7c527d);box-shadow:0 0 0 5px #1b1720,0 0 0 6px #f2a6b855}
-#site-profile .vinyl-record:hover{transform:translateY(-4px) rotate(-7deg);filter:drop-shadow(0 8px 15px #f2a6b833)}
-#site-profile .vinyl-record:active{cursor:grabbing}
-#site-profile .vinyl-label{z-index:1;display:grid;justify-items:center;gap:1px;color:#291526;font-size:15px;pointer-events:none}
-#site-profile .vinyl-label small{font:700 7px/1.1 var(--mono);letter-spacing:.06em;text-align:center}
-#site-profile .vinyl-record-caption{color:#f6dce6;font-size:11px;font-weight:600}
-#site-profile .vinyl-drag-hint{color:#bd9aaa;font:8px var(--mono);letter-spacing:.14em}
-#site-profile .turntable{position:relative;min-height:190px;display:grid;place-items:center;border:1px solid #f2a6b82b;border-radius:18px;background:linear-gradient(145deg,#4a293d,#241522 70%);box-shadow:inset 0 1px #fff2,0 12px 30px #0005;transition:border-color .2s,background .2s}
-#site-profile .turntable.is-over{border-color:#f2a6b8;background:linear-gradient(145deg,#66364f,#2d1930)}
-#site-profile .turntable-platter{position:relative;width:145px;max-width:72%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#211c26 0 3px,#3b3340 3.5px 4px,#211c26 4.5px 7px);box-shadow:0 0 0 7px #171019,0 0 0 8px #ffffff20,0 10px 22px #0008}
-#site-profile .platter-grooves{position:absolute;inset:12%;border:1px solid #ffffff15;border-radius:50%}
-#site-profile .platter-center{width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f8d5e2 0 8%,#d79ab9 9% 55%,#7c527d 57%);box-shadow:0 0 0 4px #1b1720}
-#site-profile .turntable-arm{position:absolute;right:12%;top:17%;width:5px;height:70px;border-radius:9px;background:linear-gradient(90deg,#c9b6c4,#fff0f5,#8c7187);transform:rotate(-25deg);transform-origin:top center}
-#site-profile .turntable-arm span{position:absolute;bottom:-4px;left:-3px;width:11px;height:16px;border-radius:3px;background:#f2a6b8}
-#site-profile .turntable-status{position:absolute;bottom:10px;color:#d6afc0;font:8px var(--mono);letter-spacing:.12em}
-#site-profile .turntable.is-playing .turntable-platter{animation:vinyl-spin 3s linear infinite}
-#site-profile .turntable.is-playing .turntable-arm{transform:rotate(-8deg)}
-@keyframes vinyl-spin{to{transform:rotate(360deg)}}
-#site-profile .vinyl-now-playing{margin-top:17px;padding:15px;border:1px solid #f2a6b82b;border-radius:15px;background:#09070d70}
-#site-profile .vinyl-now-playing .music-track{margin-bottom:12px}
-#site-profile .vinyl-now-playing .music-track strong{color:#fff0f5;font-size:13px}
-#site-profile .vinyl-now-playing .music-track span{color:#c9b9c5}
-#site-profile .vinyl-now-playing .music-progress{color:#d9bfcb}
-#site-profile .vinyl-now-playing .music-progress input{accent-color:#f2a6b8}
-#site-profile .vinyl-now-playing .music-controls{margin-top:12px}
-#site-profile .vinyl-now-playing .music-controls button{width:38px;height:38px;background:linear-gradient(135deg,#f7c5d8,#d89bc5)!important;color:#271522!important}
-#site-profile .vinyl-spotify{margin-top:16px;padding:13px;border:1px solid #f2a6b82b;border-radius:15px;background:#08070d70}
-#site-profile .vinyl-spotify-label{margin:0 0 10px;color:#e9b8ca;font:9px var(--mono);letter-spacing:.14em}
-#site-profile .spotify-player-frame{width:100%;min-height:352px;overflow:hidden;border-radius:12px}
-#site-profile .spotify-player-frame iframe{display:block;width:100%!important;min-height:352px!important;border:0;border-radius:12px}
-#site-profile .vinyl-station .music-attribution{margin-top:12px;color:#c9a9b8;font:9px var(--mono);letter-spacing:.08em}
-@media(max-width:520px){#site-profile .vinyl-stage{grid-template-columns:1fr;gap:14px}#site-profile .vinyl-record{width:118px}#site-profile .turntable{min-height:175px}#site-profile .turntable-platter{width:130px}}
-@media(prefers-reduced-motion:reduce){#site-profile .turntable.is-playing .turntable-platter{animation:none}}
-</style>
-<script id="vinyl-turntable-interactions">
-(()=>{
- const record=document.getElementById("playlist-record");
- const deck=document.getElementById("turntable-drop");
- const status=document.getElementById("turntable-status");
- const toggle=document.getElementById("track-toggle");
- if(!record||!deck||!toggle)return;
- let playing=false;
- const start=()=>{
-   toggle.click();
- };
- record.addEventListener("dragstart",event=>{
-   event.dataTransfer.setData("text/plain","kitts-lounge-radio");
-   event.dataTransfer.effectAllowed="copy";
- });
- record.addEventListener("click",start);
- record.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();start()}});
- deck.addEventListener("dragover",event=>{event.preventDefault();deck.classList.add("is-over");event.dataTransfer.dropEffect="copy"});
- deck.addEventListener("dragleave",event=>{if(!deck.contains(event.relatedTarget))deck.classList.remove("is-over")});
- deck.addEventListener("drop",event=>{
-   event.preventDefault();deck.classList.remove("is-over");
-   if(event.dataTransfer.getData("text/plain")==="kitts-lounge-radio")start();
- });
- toggle.addEventListener("click",()=>{
-   playing=!playing;
-   deck.classList.toggle("is-playing",playing);
-   status.textContent=playing?"NOW PLAYING":"PAUSED";
- });
-})();
-</script>
-
 </body>
 </html>
